@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>MAMA SPACE — Пространство для мам и детей</title>
+<style>
+  :root {
+    --bg: #FAF6F2;
+    --surface: #FFFFFF;
+    --surface-soft: #F3ECE5;
+    --surface-hover: #EFE6DD;
+    --accent: #C97A63;
+    --accent-hover: #B56953;
+    --accent-soft: #F6E3DD;
+    --blush: #E8C4BE;
+    --blush-soft: #FAF0EE;
+    --text: #3A322D;
+    --text-muted: #7C7068;
+    --border: #E8DFD6;
+    --success: #5F8D70;
+    --success-soft: #E9F3ED;
+    --warning: #B8873D;
+    --warning-soft: #FBF2E1;
+    --danger: #C25E5E;
+    --danger-soft: #F9E9E9;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --shadow-sm: 0 2px 10px rgba(58, 50, 45, 0.04);
+    --shadow-md: 0 8px 28px rgba(58, 50, 45, 0.07);
+    --sidebar-w: 260px;
+    --bottom-nav-h: 68px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: hidden;
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100vw;
+  }
+
+  /* Layout */
+  .app {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  .app-shell {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-left: var(--sidebar-w);
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  /* Layout */
+  .app {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-left: var(--sidebar-w);
+  }
+
+  /* Layout */
+  .app {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  .sidebar {
+    width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 20px 14px;
+    overflow-y: auto;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 10px 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--blush));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .brand-title { font-size: 17px; font-weight: 700; letter-spacing: 0.04em; color: var(--text); }
+  .brand-sub { font-size: 11px; color: var(--text-muted); }
+
+  .child-switcher {
+    background: var(--surface-soft);
+    border-radius: var(--radius-md);
+    padding: 10px;
+    margin-bottom: 14px;
+  }
+  .child-switcher label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    padding: 0 4px;
+  }
+  .child-switcher select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+    width: 100%;
+  }
+  .nav-item:hover { background: var(--surface-soft); }
+  .nav-item.active {
+    background: var(--accent-soft);
+    color: var(--accent-hover);
+    font-weight: 600;
+  }
+  .nav-icon { font-size: 18px; width: 24px; text-align: center; flex-shrink: 0; }
+
+  .sidebar-footer {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .backup-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--blush-soft);
+    color: var(--text);
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .main {
+    flex: 1;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    min-width: 0;
+    padding: 24px 24px 44px;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  .mobile-header {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    width: 100%;
+  }
+
+  .bottom-nav {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--bottom-nav-h);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    z-index: 45;
+    align-items: center;
+    justify-content: space-around;
+    padding: 4px 4px env(safe-area-inset-bottom);
+  }
+  .bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 4px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .mobile-header {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 35;
+  }
+
+  .bottom-nav {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--bottom-nav-h);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    z-index: 45;
+    align-items: center;
+    justify-content: space-around;
+    padding: 4px 6px env(safe-area-inset-bottom);
+  }
+  .bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    flex: 1;
+  }
+  .bottom-nav button.active { color: var(--accent); font-weight: 600; }
+  .bottom-nav .nav-icon { font-size: 20px; width: auto; }
+
+  /* Mobile Drawer */
+  .drawer-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 50, 45, 0.38);
+    z-index: 50;
+  }
+  .drawer-backdrop.open { display: block; }
+  .drawer {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: min(300px, 85vw);
+    background: var(--surface);
+    z-index: 55;
+    padding: 20px 16px;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .drawer.open { transform: translateX(0); }
+
+  /* Page Header */
+  .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+    width: 100%;
+  }
+  .page-header > div:first-child {
+    min-width: 0;
+    flex: 1 1 260px;
+  }
+  .page-title { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; word-wrap: break-word; }
+  .page-subtitle { font-size: 14px; color: var(--text-muted); margin-top: 3px; word-wrap: break-word; }
+
+  /* Cards & Grid */
+  .grid { display: grid; gap: 16px; width: 100%; min-width: 0; }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .page-title { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .page-subtitle { font-size: 14px; color: var(--text-muted); margin-top: 3px; }
+
+  /* Cards & Grid */
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+  }
+  .card-soft { background: var(--surface-soft); border-color: transparent; }
+  .card-accent { background: linear-gradient(135deg, #FFF7F4, #F8ECE7); border-color: var(--blush); }
+
+  .card-title { font-size: 16px; font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .stat-val { font-size: 28px; font-weight: 700; color: var(--text); line-height: 1.1; }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    text-decoration: none;
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+    line-height: 1.25;
+  }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+  .btn-secondary:hover { background: var(--surface-hover); }
+  .btn-outline { background: transparent; color: var(--accent); border-color: var(--accent); }
+  .btn-outline:hover { background: var(--accent-soft); }
+  .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #EBCACA; }
+  .btn-danger:hover { background: #F4D8D8; }
+  .btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
+  .btn-icon { padding: 8px; min-width: 36px; min-height: 36px; }
+
+  /* Forms */
+  .form-group { margin-bottom: 14px; }
+  .form-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .form-control, input[type="text"], input[type="date"], input[type="search"], select, textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.15s ease;
+  }
+  textarea { resize: vertical; min-height: 74px; }
+  .form-control:focus, input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(201, 122, 99, 0.14);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 16px;
+    width: 100%;
+  }
+  .toolbar .search-box { flex: 1 1 200px; min-width: 0; }
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--surface-soft);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .badge-success { background: var(--success-soft); color: var(--success); }
+  .badge-warning { background: var(--warning-soft); color: var(--warning); }
+  .badge-danger { background: var(--danger-soft); color: var(--danger); }
+  .badge-accent { background: var(--accent-soft); color: var(--accent-hover); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .chip {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip:hover { background: var(--surface-soft); }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Progress */
+  .progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--blush));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  /* Alert / Notice */
+  .notice {
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    background: var(--blush-soft);
+    color: var(--text);
+  }
+  .notice-warning { background: var(--warning-soft); border-color: #EED9B3; }
+  .notice-danger { background: var(--danger-soft); border-color: #EBCACA; }
+  .notice-success { background: var(--success-soft); border-color: #CBE0D2; }
+
+  /* Feeding Table (Desktop) & Cards (Mobile) */
+  .feeding-table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow-x: hidden;
+    box-shadow: var(--shadow-sm);
+    width: 100%;
+    max-width: 100%;
+  }
+  .status-none { background: var(--surface); color: var(--text-muted); }
+  .status-tried { background: var(--warning-soft); color: var(--warning); border-color: #E5C996; }
+  .status-regular { background: var(--success-soft); color: var(--success); border-color: #BDD8C6; }
+  .status-excluded { background: var(--danger-soft); color: var(--danger); border-color: #E7BFBF; }
+
+  .feeding-mobile-list { display: none; flex-direction: column; gap: 10px; }
+  .food-m-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .food-m-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .food-m-note-toggle {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--accent);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 4px 0;
+  }
+
+  /* Avatar / Images */
+  .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .photo-thumb {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--surface-soft);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 50, 45, 0.45);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px;
+    box-shadow: var(--shadow-md);
+    animation: modalIn 0.2s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-title { font-size: 18px; font-weight: 700; }
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  /* Toast */
+  .toast-wrap {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 340px;
+  }
+  .toast {
+    background: var(--text);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--shadow-md);
+    animation: modalIn 0.2s ease;
+  }
+  .toast.success { background: var(--success); }
+  .toast.danger { background: var(--danger); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+    overflow-x: hidden;
+    padding-bottom: 2px;
+  }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* List items */
+  .list-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .list-row:last-child { border-bottom: none; }
+
+  .empty-state {
+    text-align: center;
+    padding: 36px 18px;
+    color: var(--text-muted);
+  }
+  .empty-state .emoji { font-size: 38px; margin-bottom: 10px; }
+
+  .hidden { display: none !important; }
+  .flex { display: flex; }
+  .items-center { align-items: center; }
+  .justify-between { justify-content: space-between; }
+  .gap-2 { gap: 8px; }
+  .gap-3 { gap: 12px; }
+  .flex-wrap { flex-wrap: wrap; }
+  .mt-2 { margin-top: 8px; }
+  .mt-3 { margin-top: 12px; }
+  .mt-4 { margin-top: 16px; }
+  .mb-2 { margin-bottom: 8px; }
+  .mb-3 { margin-bottom: 12px; }
+  .text-muted { color: var(--text-muted); }
+  .text-sm { font-size: 13px; }
+  .text-xs { font-size: 12px; }
+  .font-bold { font-weight: 700; }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 820px) {
+    .sidebar { display: none; }
+    .app-shell { margin-left: 0; }
+    .mobile-header { display: flex; }
+    .bottom-nav { display: flex; }
+    .main {
+      padding: 16px 12px calc(var(--bottom-nav-h) + 26px);
+    }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .page-title { font-size: 22px; }
+    .page-header { align-items: stretch; }
+    .page-header .btn { flex: 1 1 auto; }
+    .feeding-table-wrap { display: none; }
+    .feeding-mobile-list { display: flex; }
+    .toolbar > select, .toolbar > input { width: 100% !important; min-width: 0 !important; flex: 1 1 100%; }
+    .toast-wrap { bottom: calc(var(--bottom-nav-h) + 14px); right: 14px; left: 14px; max-width: none; }
+    .status-select { min-width: 0; width: 100%; }
+    .modal { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar" aria-label="Основная навигация">
+    <div class="brand">
+      <div class="brand-logo">M</div>
+      <div>
+        <div class="brand-title">MAMA SPACE</div>
+        <div class="brand-sub">Пространство для мам и детей</div>
+      </div>
+    </div>
+
+    <div class="child-switcher">
+      <label for="desktopChildSelect">Активный профиль</label>
+      <select id="desktopChildSelect"></select>
+    </div>
+
+    <nav class="nav-list" id="desktopNav"></nav>
+
+    <div class="sidebar-footer">
+      <div class="backup-badge">
+        <span>💾</span>
+        <span id="sidebarBackupInfo">Копия ещё не создавалась</span>
+      </div>
+      <div>Локальное хранение (IndexedDB). Без регистрации и облака.</div>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <div class="app-shell">
+    <header class="mobile-header">
+      <div class="flex items-center gap-2" style="min-width:0;flex:1;">
+        <div class="brand-logo" style="width:32px;height:32px;font-size:15px;border-radius:10px;">M</div>
+        <div style="min-width:0;">
+          <div style="font-weight:700;font-size:15px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">MAMA SPACE</div>
+          <div id="mobileChildLabel" style="font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Выбрать ребёнка</div>
+        </div>
+      </div>
+      <button class="btn btn-secondary btn-sm" id="openDrawerBtn" aria-label="Открыть меню" style="flex-shrink:0;">☰ Меню</button>
+    </header>
+
+    <main class="main" id="appContent" tabindex="-1"></main>
+  </div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav" id="bottomNav" aria-label="Нижняя навигация"></nav>
+
+<!-- Mobile Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="mobileDrawer" aria-label="Все разделы">
+  <div class="flex items-center justify-between mb-3">
+    <div style="font-weight:700;font-size:16px;">Разделы</div>
+    <button class="btn btn-secondary btn-sm" id="closeDrawerBtn">✕</button>
+  </div>
+  <div class="child-switcher">
+    <label for="mobileChildSelect">Активный профиль</label>
+    <select id="mobileChildSelect"></select>
+  </div>
+  <div class="nav-list" id="drawerNav"></div>
+</aside>
+
+<!-- Universal Modal -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="btn btn-secondary btn-sm" id="modalCloseBtn" aria-label="Закрыть">✕</button>
+    </div>
+    <div id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- Toast Notifications -->
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  /* =========================================================
+     1. КОНСТАНТЫ И СПРАВОЧНЫЕ БАЗЫ ДАННЫХ
+     ========================================================= */
+  const DB_NAME = "MamaSpaceDB";
+  const DB_VERSION = 1;
+  const BACKUP_FORMAT_VERSION = 1;
+
+  const NAV_ITEMS = [
+    { id: "home", label: "Главная", icon: "🏠", mobile: true },
+    { id: "child", label: "Моё дитя", icon: "👶" },
+    { id: "feeding", label: "Прикорм", icon: "🥑", mobile: true },
+    { id: "dev", label: "Развитие", icon: "🌱", mobile: true },
+    { id: "toys", label: "Игротека", icon: "🧸" },
+    { id: "activities", label: "Занятия", icon: "🎨", mobile: true },
+    { id: "menu", label: "Питание и меню", icon: "🥣" },
+    { id: "memories", label: "Воспоминания", icon: "📸" },
+    { id: "planner", label: "Планировщик", icon: "🗓️" },
+    { id: "library", label: "Библиотека мамы", icon: "📚" },
+    { id: "favorites", label: "Избранное", icon: "❤️" },
+    { id: "settings", label: "Настройки", icon: "⚙️" }
+  ];
+
+  const FOOD_CATEGORIES = [
+    "Овощи", "Фрукты", "Ягоды", "Каши и крупы", "Мясо", "Птица",
+    "Рыба", "Яйца", "Молочные продукты", "Бобовые", "Орехи и семена", "Другие продукты"
+  ];
+
+  // Содержательная база продуктов для доски прикорма
+  const DEFAULT_FOODS = [
+    // Овощи
+    { id: "v1", name: "Кабачок", cat: "Овощи", age: "4–6 мес", emoji: "🥒", safety: "Хорошо разваренное пюре или мягкие брусочки." },
+    { id: "v2", name: "Брокколи", cat: "Овощи", age: "4–6 мес", emoji: "🥦", safety: "Отварить на пару до мягкости, крупные соцветия удобны для захвата." },
+    { id: "v3", name: "Цветная капуста", cat: "Овощи", age: "4–6 мес", emoji: "🥦", safety: "Мягкое пюре или хорошо отваренные соцветия." },
+    { id: "v4", name: "Тыква", cat: "Овощи", age: "4–6 мес", emoji: "🎃", safety: "Запечь или отварить до мягкости." },
+    { id: "v5", name: "Морковь", cat: "Овощи", age: "6+ мес", emoji: "🥕", safety: "Риск удушья в сыром виде! Только хорошо отваренная/запечённая.", choke: true },
+    { id: "v6", name: "Картофель", cat: "Овощи", age: "6+ мес", emoji: "🥔", safety: "Тщательно отварить без соли, размять." },
+    { id: "v7", name: "Батат", cat: "Овощи", age: "6+ мес", emoji: "🍠", safety: "Мягкое пюре или запечённые мягкие полоски." },
+    { id: "v8", name: "Свекла", cat: "Овощи", age: "7–9 мес", emoji: "🫚", safety: "Хорошо проваренная, может временно окрашивать стул." },
+    { id: "v9", name: "Огурец", cat: "Овощи", age: "7–9 мес", emoji: "🥒", safety: "Без кожуры, тонкими слайсами или натёртый (риск удушья твёрдыми кусками).", choke: true },
+    { id: "v10", name: "Помидор", cat: "Овощи", age: "6+ мес", emoji: "🍅", safety: "Спелый, очистить от кожицы. Черри разрезать на четвертинки.", choke: true },
+    { id: "v11", name: "Болгарский перец", cat: "Овощи", age: "7–9 мес", emoji: "🫑", safety: "Запечь и снять кожицу для мягкой подачи." },
+    { id: "v12", name: "Авокадо", cat: "Овощи", age: "6+ мес", emoji: "🥑", safety: "Спелый, мягкий — идеально разминается вилкой." },
+    // Фрукты
+    { id: "f1", name: "Яблоко", cat: "Фрукты", age: "4–6 мес", emoji: "🍎", safety: "Риск удушья сырым твёрдым куском! Запекать, пюрировать или тереть.", choke: true },
+    { id: "f2", name: "Груша", cat: "Фрукты", age: "4–6 мес", emoji: "🍐", safety: "Спелая мягкая или запечённая до мягкости.", choke: true },
+    { id: "f3", name: "Банан", cat: "Фрукты", age: "6+ мес", emoji: "🍌", safety: "Спелый, размятый вилкой или полоской." },
+    { id: "f4", name: "Персик", cat: "Фрукты", age: "6+ мес", emoji: "🍑", safety: "Спелый, без кожицы и косточки." },
+    { id: "f5", name: "Слива", cat: "Фрукты", age: "6+ мес", emoji: "🍑", safety: "Без кожицы и косточки, мягкая мякоть." },
+    { id: "f6", name: "Абрикос", cat: "Фрукты", age: "6+ мес", emoji: "🟠", safety: "Спелый, очищенный от кожуры и косточки." },
+    { id: "f7", name: "Манго", cat: "Фрукты", age: "6+ мес", emoji: "🥭", safety: "Очень спелое, мягкое пюре или крупная косточка с минимумом мякоти." },
+    { id: "f8", name: "Киви", cat: "Фрукты", age: "7–9 мес", emoji: "🥝", safety: "Очищенный, спелый; возможна кислая реакция кожи вокруг рта." },
+    { id: "f9", name: "Апельсин / мандарин", cat: "Фрукты", age: "7–9 мес", emoji: "🍊", safety: "Удалять косточки и жёсткие плёнки." },
+    { id: "f10", name: "Виноград", cat: "Фрукты", age: "12+ мес", emoji: "🍇", safety: "Высокий риск удушья! Всегда разрезать вдоль на 4 части до 4–5 лет.", choke: true },
+    // Ягоды
+    { id: "b1", name: "Черника / голубика", cat: "Ягоды", age: "6+ мес", emoji: "🫐", safety: "Целые ягоды — риск удушья! Обязательно раздавливать.", choke: true },
+    { id: "b2", name: "Малина", cat: "Ягоды", age: "6+ мес", emoji: "🍓", safety: "Раздавить вилкой." },
+    { id: "b3", name: "Клубника", cat: "Ягоды", age: "6+ мес", emoji: "🍓", safety: "Разрезать на безопасные кусочки или пюрировать. Следить за реакцией." },
+    { id: "b4", name: "Ежевика", cat: "Ягоды", age: "6+ мес", emoji: "🫐", safety: "Раздавить, при необходимости протереть от семян." },
+    { id: "b5", name: "Смородина", cat: "Ягоды", age: "7–9 мес", emoji: "🍒", safety: "Обязательно пюрировать или раздавить." },
+    { id: "b6", name: "Вишня / черешня", cat: "Ягоды", age: "9–12 мес", emoji: "🍒", safety: "Удалить косточку и размять/разрезать.", choke: true },
+    // Каши и крупы
+    { id: "c1", name: "Гречневая каша", cat: "Каши и крупы", age: "4–6 мес", emoji: "🥣", safety: "Без соли и сахара, мягкая консистенция." },
+    { id: "c2", name: "Рисовая каша", cat: "Каши и крупы", age: "4–6 мес", emoji: "🍚", safety: "Чередовать с другими крупами для разнообразия." },
+    { id: "c3", name: "Кукурузная каша", cat: "Каши и крупы", age: "4–6 мес", emoji: "🌽", safety: "Без соли и сахара, однородная текстура." },
+    { id: "c4", name: "Овсяная каша", cat: "Каши и крупы", age: "6+ мес", emoji: "🥣", safety: "Содержит глютен (возможный аллерген) — вводить постепенно.", allergen: true },
+    { id: "c5", name: "Пшённая каша", cat: "Каши и крупы", age: "7–9 мес", emoji: "🥣", safety: "Хорошо разварить." },
+    { id: "c6", name: "Киноа", cat: "Каши и крупы", age: "7–9 мес", emoji: "🌾", safety: "Тщательно промыть перед варкой." },
+    { id: "c7", name: "Макароны из тв. сортов", cat: "Каши и крупы", age: "7–9 мес", emoji: "🍝", safety: "Хорошо разварить. Пшеница — аллерген.", allergen: true },
+    { id: "c8", name: "Булгур / кускус", cat: "Каши и крупы", age: "7–9 мес", emoji: "🌾", safety: "Пшеница — потенциальный аллерген.", allergen: true },
+    // Мясо
+    { id: "m1", name: "Говядина", cat: "Мясо", age: "6+ мес", emoji: "🥩", safety: "Тщательно проваренное пюре, фарш или мягкие фрикадельки." },
+    { id: "m2", name: "Телятина", cat: "Мясо", age: "6+ мес", emoji: "🥩", safety: "Хорошо термически обработать." },
+    { id: "m3", name: "Кролик", cat: "Мясо", age: "6+ мес", emoji: "🍖", safety: "Нежное, без костей, тщательно измельчить." },
+    { id: "m4", name: "Свинина нежирная", cat: "Мясо", age: "7–9 мес", emoji: "🍖", safety: "Только полная термическая обработка." },
+    { id: "m5", name: "Печень говяжья", cat: "Мясо", age: "7–9 мес", emoji: "🥩", safety: "В умеренном количестве из-за высокого содержания витамина A." },
+    // Птица
+    { id: "p1", name: "Индейка", cat: "Птица", age: "6+ мес", emoji: "🍗", safety: "Без кожи и костей, хорошо проварить." },
+    { id: "p2", name: "Курица", cat: "Птица", age: "6+ мес", emoji: "🍗", safety: "Влажная подача (пюре, суфле, мягкие тефтели)." },
+    { id: "p3", name: "Утка (нежирная)", cat: "Птица", age: "9–12 мес", emoji: "🍗", safety: "Полностью проготовленная, без кожи." },
+    // Рыба
+    { id: "fi1", name: "Треска", cat: "Рыба", age: "6–9 мес", emoji: "🐟", safety: "Рыба — частый аллерген. Тщательно проверять на кости!", allergen: true, choke: true },
+    { id: "fi2", name: "Хек", cat: "Рыба", age: "6–9 мес", emoji: "🐟", safety: "Рыба — аллерген. Проверять отсутствие костей.", allergen: true, choke: true },
+    { id: "fi3", name: "Лосось / форель", cat: "Рыба", age: "6–9 мес", emoji: "🍣", safety: "Только полностью проготовленная рыба. Аллерген.", allergen: true, choke: true },
+    { id: "fi4", name: "Судак", cat: "Рыба", age: "7–9 мес", emoji: "🐟", safety: "Тщательно перебрать кости.", allergen: true, choke: true },
+    // Яйца
+    { id: "e1", name: "Яичный желток (куриный)", cat: "Яйца", age: "6+ мес", emoji: "🥚", safety: "Только сваренный вкрутую! Аллерген.", allergen: true },
+    { id: "e2", name: "Яичный белок (куриный)", cat: "Яйца", age: "6–9 мес", emoji: "🥚", safety: "Полностью термически обработать. Аллерген.", allergen: true },
+    { id: "e3", name: "Яйцо перепелиное", cat: "Яйца", age: "7–9 мес", emoji: "🥚", safety: "Сваренное вкрутую, разрезанное. Аллерген.", allergen: true },
+    // Молочные продукты
+    { id: "d1", name: "Йогурт натуральный без сахара", cat: "Молочные продукты", age: "6–8 мес", emoji: "🥛", safety: "Пастеризованный, без добавок. БКМ — аллерген.", allergen: true },
+    { id: "d2", name: "Творог детский пастеризованный", cat: "Молочные продукты", age: "6–8 мес", emoji: "🧀", safety: "Только пастеризованный. БКМ — аллерген.", allergen: true },
+    { id: "d3", name: "Кефир", cat: "Молочные продукты", age: "8–9 мес", emoji: "🥛", safety: "Пастеризованный. БКМ — аллерген.", allergen: true },
+    { id: "d4", name: "Сыр мягкий пастеризованный", cat: "Молочные продукты", age: "8–10 мес", emoji: "🧀", safety: "Выбирать с низким содержанием соли. БКМ — аллерген.", allergen: true },
+    { id: "d5", name: "Сливочное масло", cat: "Молочные продукты", age: "6+ мес", emoji: "🧈", safety: "Небольшое количество в каши/овощи. БКМ — аллерген.", allergen: true },
+    { id: "d6", name: "Цельное коровье молоко (как напиток)", cat: "Молочные продукты", age: "12+ мес", emoji: "🥛", safety: "Не рекомендуется как основной напиток до 1 года.", allergen: true, limit: true },
+    // Бобовые
+    { id: "le1", name: "Чечевица (красная)", cat: "Бобовые", age: "6–8 мес", emoji: "🫘", safety: "Хорошо разварить и размять." },
+    { id: "le2", name: "Зелёный горошек", cat: "Бобовые", age: "6–8 мес", emoji: "🫛", safety: "Целые горошины — риск удушья! Раздавливать.", choke: true },
+    { id: "le3", name: "Нут", cat: "Бобовые", age: "7–9 мес", emoji: "🫘", safety: "Хорошо отварить, пюрировать (хумус без соли)." },
+    { id: "le4", name: "Фасоль", cat: "Бобовые", age: "8–10 мес", emoji: "🫘", safety: "Тщательно отварить и размять." },
+    { id: "le5", name: "Тофу (соя)", cat: "Бобовые", age: "7–9 мес", emoji: "🧈", safety: "Соя — потенциальный аллерген. Пастеризованный мягкий тофу.", allergen: true },
+    // Орехи и семена
+    { id: "n1", name: "Арахисовая паста (без соли/сахара)", cat: "Орехи и семена", age: "6+ мес", emoji: "🥜", safety: "Только тонко разведённой в каше/пюре! Целый арахис опасен. Аллерген.", allergen: true, choke: true },
+    { id: "n2", name: "Миндальная паста (разведённая)", cat: "Орехи и семена", age: "6+ мес", emoji: "🌰", safety: "Только в виде гладкой разведённой пасты. Целые орехи запрещены до 4–5 лет.", allergen: true, choke: true },
+    { id: "n3", name: "Семена чиа (размоченные)", cat: "Орехи и семена", age: "7–9 мес", emoji: "🌱", safety: "Обязательно предварительно замачивать!" },
+    { id: "n4", name: "Кунжутная паста (тахини)", cat: "Орехи и семена", age: "6+ мес", emoji: "🫙", safety: "Кунжут — потенциальный аллерген. Разводить.", allergen: true },
+    // Другие продукты
+    { id: "o1", name: "Оливковое масло", cat: "Другие продукты", age: "6+ мес", emoji: "🫒", safety: "По несколько капель в овощные пюре/каши." },
+    { id: "o2", name: "Хлеб пшеничный (подсушенный)", cat: "Другие продукты", age: "7–9 мес", emoji: "🍞", safety: "Следить за составом (минимум соли). Глютен — аллерген.", allergen: true },
+    { id: "o3", name: "Вода питьевая", cat: "Другие продукты", age: "6+ мес", emoji: "💧", safety: "Предлагать в небольшом количестве из открытой чашки или поильника с 6 мес." },
+    { id: "o4", name: "Мёд", cat: "Другие продукты", age: "12+ мес", emoji: "🍯", safety: "СТРОГО НЕЛЬЗЯ ДО 1 ГОДА (риск детского ботулизма)!", limit: true },
+    { id: "o5", name: "Соль и сахар (добавленные)", cat: "Другие продукты", age: "12–24+ мес", emoji: "🧂", safety: "Не рекомендуется добавлять в пищу детям до 1–2 лет.", limit: true }
+  ];
+
+  // Навыки развития по возрастам
+  const DEV_AGES = [
+    "0–3 месяца", "4–6 месяцев", "7–9 месяцев", "10–12 месяцев",
+    "1–2 года", "2–3 года", "3–5 лет", "5–7 лет", "7–10 лет", "10+ лет"
+  ];
+
+  const DEV_CATEGORIES = [
+    "Моторика", "Речь", "Мышление", "Внимание", "Память",
+    "Сенсорное развитие", "Социальные навыки", "Самостоятельность", "Эмоциональное развитие"
+  ];
+
+  const DEFAULT_SKILLS = [
+    { id: "s1", age: "0–3 месяца", cat: "Моторика", title: "Удерживает голову лёжа на животе" },
+    { id: "s2", age: "0–3 месяца", cat: "Социальные навыки", title: "Улыбается в ответ (социальная улыбка)" },
+    { id: "s3", age: "0–3 месяца", cat: "Сенсорное развитие", title: "Следит взглядом за предметом" },
+    { id: "s4", age: "0–3 месяца", cat: "Речь", title: "Гулит и издаёт певучие звуки" },
+    { id: "s5", age: "4–6 месяцев", cat: "Моторика", title: "Переворачивается со спины на живот" },
+    { id: "s6", age: "4–6 месяцев", cat: "Моторика", title: "Тянется и хватает игрушки" },
+    { id: "s7", age: "4–6 месяцев", cat: "Эмоциональное развитие", title: "Смеётся вслух" },
+    { id: "s8", age: "7–9 месяцев", cat: "Моторика", title: "Сидит с минимальной поддержкой или самостоятельно" },
+    { id: "s9", age: "7–9 месяцев", cat: "Речь", title: "Лепечет слоги («ма-ма», «ба-ба»)" },
+    { id: "s10", age: "7–9 месяцев", cat: "Мышление", title: "Ищет спрятанную игрушку" },
+    { id: "s11", age: "10–12 месяцев", cat: "Моторика", title: "Стоит у опоры / делает первые шаги" },
+    { id: "s12", age: "10–12 месяцев", cat: "Моторика", title: "Пинцетный захват мелких предметов" },
+    { id: "s13", age: "10–12 месяцев", cat: "Речь", title: "Произносит первые осознанные слова" },
+    { id: "s14", age: "1–2 года", cat: "Самостоятельность", title: "Пьёт из открытой чашки" },
+    { id: "s15", age: "1–2 года", cat: "Речь", title: "Показывает части тела по просьбе" },
+    { id: "s16", age: "1–2 года", cat: "Мышление", title: "Собирает пирамидку и простой сортер" },
+    { id: "s17", age: "2–3 года", cat: "Речь", title: "Строит фразы из 2–3 слов" },
+    { id: "s18", age: "2–3 года", cat: "Самостоятельность", title: "Пробует самостоятельно одеваться/снимать обувь" },
+    { id: "s19", age: "2–3 года", cat: "Социальные навыки", title: "Появляется интерес к совместной игре" },
+    { id: "s20", age: "3–5 лет", cat: "Мышление", title: "Различает цвета, формы и счёт до 5–10" },
+    { id: "s21", age: "3–5 лет", cat: "Моторика", title: "Уверенно держит карандаш, режет ножницами" },
+    { id: "s22", age: "5–7 лет", cat: "Внимание", title: "Удерживает внимание на задании 15–20 минут" },
+    { id: "s23", age: "5–7 лет", cat: "Память", title: "Пересказывает короткую историю" },
+    { id: "s24", age: "7–10 лет", cat: "Самостоятельность", title: "Собирает рюкзак и планирует простые дела" },
+    { id: "s25", age: "10+ лет", cat: "Эмоциональное развитие", title: "Осознанно обсуждает свои эмоции и границы" }
+  ];
+
+  // Каталог игрушек
+  const DEFAULT_TOYS = [
+    {
+      id: "t1", name: "Контрастные карточки", age: "0+", cat: "Сенсорные игрушки", emoji: "🃏",
+      desc: "Чёрно-белые и контрастные изображения для стимуляции зрения в первые месяцы.",
+      skills: "Зрительная концентрация, внимание, слежение.",
+      how: "Показывайте на расстоянии 25–30 см от глаз малыша, медленно двигайте в стороны.",
+      games: "Выкладывание на живот перед карточками, короткие 2-минутные показы.",
+      safety: "Ламинированные или плотный картон с округлыми углами. Не оставлять без присмотра."
+    },
+    {
+      id: "t2", name: "Деревянная пирамидка", age: "6+ мес", cat: "Игрушки для моторики", emoji: "🗼",
+      desc: "Классическая игрушка с крупными кольцами разных размеров и цветов.",
+      skills: "Координация рука-глаз, понимание размера, логика.",
+      how: "Сначала малыш учится снимать кольца, позже — надевать их обратно.",
+      games: "Сортировка по цвету, катание колец, башенка рядом со стержнем.",
+      safety: "Выбирайте безопасное покрытие и гладкую древесину. Штырь должен быть без острых краёв."
+    },
+    {
+      id: "t3", name: "Сортер с геометрическими фигурами", age: "1+", cat: "Логика", emoji: "🧊",
+      desc: "Коробка с отверстиями и объёмными деталями разных форм.",
+      skills: "Пространственное мышление, моторика, настойчивость.",
+      how: "Начните с круга и квадрата, постепенно добавляя треугольник и другие формы.",
+      games: "Прятки в мешочек: нащупать форму рукой не глядя.",
+      safety: "Детали должны быть крупными (не помещаться в рот целиком)."
+    },
+    {
+      id: "t4", name: "Магнитный конструктор", age: "3+", cat: "Конструкторы", emoji: "🧲",
+      desc: "Полупрозрачные цветные детали с надёжно запаянными магнитами.",
+      skills: "Инженерное мышление, геометрия, воображение.",
+      how: "Стройте плоские фигуры, затем объёмные домики, гаражи и башни.",
+      games: "Игра со светом у окна, постройка «теней» и лабиринтов для шариков.",
+      safety: "Крайне важно проверять целостность корпуса: выпавшие магниты опасны при проглатывании!"
+    },
+    {
+      id: "t5", name: "Пальчиковые краски и бумага", age: "1+", cat: "Творчество", emoji: "🎨",
+      desc: "Безопасные смываемые краски для первых художественных экспериментов.",
+      skills: "Сенсорное развитие, цветовосприятие, свободное самовыражение.",
+      how: "Рисуйте ладошками, пальчиками, штампами из губки или овощей.",
+      games: "Раскрашивание больших коробок, отпечатки листьев.",
+      safety: "Использовать под присмотром взрослых, выбирать краски с маркировкой 0+/1+."
+    },
+    {
+      id: "t6", name: "Сенсорные бутылочки (из того, что дома)", age: "6+ мес", cat: "Игры без покупок", emoji: "🧴",
+      desc: "Пластиковые бутылки с водой, блёстками, крупами или бусинами внутри.",
+      skills: "Наблюдательность, слух, сенсорное успокоение.",
+      how: "Плотно закройте крышку (можно зафиксировать скотчем) и дайте малышу рассматривать и трясти.",
+      games: "Шумовые бутылочки с разной крупой — угадывать, какая громче.",
+      safety: "Крышка должна быть надёжно зафиксирована! Ребёнок не должен добраться до содержимого."
+    },
+    {
+      id: "t7", name: "Кастрюли и деревянная ложка", age: "6+ мес", cat: "Игры без покупок", emoji: "🥁",
+      desc: "Домашний оркестр и игра с предметами быта под присмотром.",
+      skills: "Чувство ритма, причина-следствие, слуховое восприятие.",
+      how: "Переверните кастрюлю и покажите, как меняется звук при ударе по металлу и пластику.",
+      games: "Повторяем простой ритм «тук-тук — пауза — тук».",
+      safety: "Убирайте тяжёлые стеклянные крышки и острые кухонные предметы."
+    },
+    {
+      id: "t8", name: "Книжки-картонки и виммельбухи", age: "0+", cat: "Книги", emoji: "📖",
+      desc: "Плотные книги с крупными добрыми иллюстрациями для ежедневного чтения.",
+      skills: "Развитие речи, внимание, любовь к чтению.",
+      how: "Описывайте картинки простыми словами, ищите персонажей по вопросам «где...?».",
+      games: "Придумывание историй по одной странице для детей 3+.",
+      safety: "Выбирайте прочный картон без мелких съёмных элементов."
+    },
+    {
+      id: "t9", name: "Деревянные пазлы-вкладыши", age: "2+", cat: "Пазлы", emoji: "🧩",
+      desc: "Пазлы с ручками-кнопочками и крупными фрагментами.",
+      skills: "Логика, пинцетный захват, зрительно-моторная координация.",
+      how: "Называйте животных/предметы и помогайте поворачивать деталь правильной стороной.",
+      games: "Спрятать фигурки в комнате и находить «домик» на доске.",
+      safety: "Проверяйте прочность крепления ручек."
+    }
+  ];
+
+  // Занятия
+  const DEFAULT_ACTIVITIES = [
+    {
+      id: "a1", title: "Волшебный мешочек", age: "1–3 года", skill: "Сенсорное развитие", time: "10 мин", home: true,
+      materials: "Тканевый мешочек и 5–6 знакомых предметов (ложка, шишка, мягкий мяч, кубик).",
+      steps: "1. Положите предметы в мешочек.\n2. Предложите ребёнку достать один предмет на ощупь.\n3. Назовите предмет, обсудите, гладкий он или шершавый, мягкий или твёрдый.",
+      harder: "Просить найти конкретный предмет не подглядывая.",
+      safety: "Использовать только крупные предметы без острых краёв."
+    },
+    {
+      id: "a2", title: "Перекладывание крупы ложкой", age: "1.5–3 года", skill: "Моторика", time: "15 мин", home: true,
+      materials: "Две миски, крупная фасоль или макароны, ложка, поднос.",
+      steps: "1. Поставьте две миски на поднос.\n2. Покажите, как зачерпывать ложкой и переносить в пустую миску.",
+      harder: "Использовать чайную ложку или щипцы.",
+      safety: "Только под постоянным присмотром (риск удушья/попадания в нос и уши мелких предметов)."
+    },
+    {
+      id: "a3", title: "Зеркальное отражение", age: "0–1 год", skill: "Социальные навыки", time: "5 мин", home: true,
+      materials: "Безопасное зеркало или обычное зеркало на руках у взрослого.",
+      steps: "1. Сядьте с малышом перед зеркалом.\n2. Улыбайтесь, махайте ручкой, называйте малыша по имени.\n3. Называйте части лица.",
+      harder: "Повторять мимику (удивление, радость, надутые щёчки).",
+      safety: "Не оставлять малыша одного с тяжёлым зеркалом."
+    },
+    {
+      id: "a4", title: "Полоса препятствий из подушек", age: "1–5 лет", skill: "Моторика", time: "15 мин", home: true,
+      materials: "Диванные подушки, плед, стулья.",
+      steps: "1. Выложите безопасную дорожку из подушек.\n2. Предложите переползать, перешагивать, проходить под стулом как тоннелем.",
+      harder: "Нести на голове мягкую игрушку или пройти по таймеру.",
+      safety: "Уберите острые углы и скользкие коврики."
+    },
+    {
+      id: "a5", title: "Охота за цветами", age: "2–5 лет", skill: "Внимание", time: "10 мин", home: true,
+      materials: "Цветная бумага или просто названный цвет.",
+      steps: "1. Выберите один цвет дня (например, жёлтый).\n2. Пройдите по комнате и найдите 5 предметов этого цвета.",
+      harder: "Искать предметы по двум признакам (красный и мягкий).",
+      safety: "Обычная безопасная прогулка по дому."
+    }
+  ];
+
+  // Библиотека мамы
+  const DEFAULT_ARTICLES = [
+    {
+      id: "ar1", cat: "Питание", title: "Признаки готовности к прикорму",
+      summary: "На что обратить внимание перед началом знакомства с твёрдой пищей.",
+      body: "Начало прикорма зависит от индивидуальной готовности ребёнка и рекомендаций педиатра (обычно ориентируются на возраст около 6 месяцев, но не ранее 4 месяцев). Основные признаки готовности:\n\n• Ребёнок уверенно держит голову.\n• Сидит с минимальной поддержкой.\n• Проявляет активный интерес к еде взрослых.\n• Угасает рефлекс выталкивания ложки языком.\n\nПомните: это общая справочная информация. При любых вопросах консультируйтесь с врачом."
+    },
+    {
+      id: "ar2", cat: "Безопасность", title: "Безопасная подача продуктов и профилактика удушья",
+      summary: "Какие формы и текстуры требуют особого внимания.",
+      body: "Основные правила безопасной подачи:\n\n• Ребёнок должен сидеть вертикально в стульчике для кормления.\n• Никогда не оставляйте малыша одного во время еды.\n• Круглые, скользкие и твёрдые продукты (виноград, черри, черника, горошек) необходимо разрезать вдоль или раздавливать.\n• Твёрдые сырые овощи и яблоки (морковь, яблоко) лучше запекать, отваривать или натирать.\n• Целые орехи и попкорн не дают детям до 4–5 лет."
+    },
+    {
+      id: "ar3", cat: "Сон", title: "Спокойный вечерний ритуал перед сном",
+      summary: "Как мягко переключать ребёнка от игр к отдыху.",
+      body: "Предсказуемая последовательность действий помогает нервной системе ребёнка настроиться на сон. Пример мягкого ритуала на 20–30 минут:\n\n1. Приглушённый тёплый свет.\n2. Тёплое купание или умывание.\n3. Спокойная книга или колыбельная.\n4. Объятия и пожелание спокойной ночи.\n\nПовторяйте ритуал примерно в одном порядке каждый вечер."
+    },
+    {
+      id: "ar4", cat: "Развитие ребёнка", title: "Почему не стоит сравнивать детей по таблицам",
+      summary: "Ориентировочные этапы развития — это диапазон, а не строгий график.",
+      body: "Каждый ребёнок развивается в собственном темпе. Возрастные диапазоны в приложении носят исключительно ориентировочный характер и помогают родителям замечать новые навыки и подбирать игры.\n\nЕсли вас что-то тревожит в развитии или самочувствии ребёнка, обратитесь к педиатру или профильному специалисту для очной консультации."
+    }
+  ];
+
+  /* =========================================================
+     2. INDEXED DB (Local-first хранилище)
+     ========================================================= */
+  let db = null;
+
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const database = e.target.result;
+        if (!database.objectStoreNames.contains("appState")) {
+          database.createObjectStore("appState", { keyPath: "key" });
+        }
+        if (!database.objectStoreNames.contains("photos")) {
+          database.createObjectStore("photos", { keyPath: "id" });
+        }
+      };
+      req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+      req.onerror = (e) => reject(e.target.error);
+    });
+  }
+
+  function idbGet(storeName, key) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readonly");
+      const req = tx.objectStore(storeName).get(key);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function idbPut(storeName, value) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readwrite");
+      const req = tx.objectStore(storeName).put(value);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function idbDelete(storeName, key) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readwrite");
+      const req = tx.objectStore(storeName).delete(key);
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function idbGetAll(storeName) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readonly");
+      const req = tx.objectStore(storeName).getAll();
+      req.onsuccess = () => resolve(req.result || []);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function idbClear(storeName) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(storeName, "readwrite");
+      const req = tx.objectStore(storeName).clear();
+      req.onsuccess = () => resolve();
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  /* =========================================================
+     3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+     ========================================================= */
+  function createDefaultState() {
+    const childId = "child_" + Date.now();
+    return {
+      version: BACKUP_FORMAT_VERSION,
+      activeChildId: childId,
+      lastBackupAt: null,
+      settings: { showSafetyTips: true },
+      children: [
+        {
+          id: childId,
+          name: "Малыш",
+          birthDate: "2026-06-01",
+          gender: "",
+          notes: "Мой первый профиль в MAMA SPACE (можно изменить или добавить ещё детей).",
+          photoId: null,
+          isDemo: true
+        }
+      ],
+      customFoods: [],
+      feeding: {
+        // [childId]: { [foodId]: { status: 'none'|'tried'|'regular'|'excluded', date: '', note: '', updatedAt: '' } }
+      },
+      skills: {
+        // [childId]: { [skillId]: { done: true, date: '', note: '' } }
+      },
+      customSkills: [],
+      myToys: [],
+      favorites: {
+        foods: [],
+        toys: [],
+        activities: [],
+        articles: [],
+        recipes: []
+      },
+      recipes: [
+        {
+          id: "rec1",
+          title: "Овсяная каша с бананом",
+          meal: "Завтрак",
+          ingredients: "Овсяные хлопья, вода/молоко, спелый банан",
+          steps: "Отварите хлопья до мягкости, разомните банан вилкой и вмешайте в тёплую кашу."
+        },
+        {
+          id: "rec2",
+          title: "Крем-суп из кабачка и брокколи",
+          meal: "Обед",
+          ingredients: "Кабачок, брокколи, картофель, капля оливкового масла",
+          steps: "Отварите овощи до мягкости, измельчите блендером или разомните, добавьте масло."
+        }
+      ],
+      mealPlan: {
+        // 'Пн': { Завтрак: '', Обед: '', Полдник: '', Ужин: '' }
+      },
+      shoppingList: [],
+      memories: [
+        {
+          id: "mem1",
+          childId: childId,
+          title: "Первая улыбка",
+          date: new Date().toISOString().slice(0, 10),
+          album: "Важные моменты",
+          note: "Демонстрационная запись. Вы можете редактировать или удалить её.",
+          photoId: null
+        }
+      ],
+      tasks: [
+        { id: "task1", title: "Попробовать новый овощ", date: new Date().toISOString().slice(0, 10), type: "План", done: false },
+        { id: "task2", title: "Сделать резервную копию данных", date: new Date().toISOString().slice(0, 10), type: "Напоминание", done: false }
+      ]
+    };
+  }
+
+  let state = createDefaultState();
+  let currentRoute = "home";
+  const ui = {
+    foodSearch: "",
+    foodCat: "Все",
+    foodStatus: "all",
+    foodAge: "Все",
+    openFoodNotes: {},
+    devAge: "4–6 месяцев",
+    devCat: "Все",
+    toySearch: "",
+    toyCat: "Все",
+    toyAge: "Все",
+    actAge: "Все",
+    actSkill: "Все",
+    actHomeOnly: false,
+    libSearch: "",
+    libCat: "Все",
+    menuTab: "week"
+  };
+
+  async function saveState() {
+    try {
+      await idbPut("appState", { key: "main", data: state });
+      updateBackupBadge();
+    } catch (err) {
+      console.error(err);
+      showToast("Ошибка сохранения в локальную базу", "danger");
+    }
+  }
+
+  function getActiveChild() {
+    return state.children.find(c => c.id === state.activeChildId) || state.children[0] || null;
+  }
+
+  function getAllFoods() {
+    return [...DEFAULT_FOODS, ...(state.customFoods || [])];
+  }
+
+  function getAllSkills() {
+    return [...DEFAULT_SKILLS, ...(state.customSkills || [])];
+  }
+
+  /* =========================================================
+     4. УТИЛИТЫ (Возраст, фото, экранирование, уведомления)
+     ========================================================= */
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatAge(birthDateStr) {
+    if (!birthDateStr) return "возраст не указан";
+    const bd = new Date(birthDateStr);
+    const now = new Date();
+    if (isNaN(bd.getTime()) || bd > now) return "проверьте дату рождения";
+    let months = (now.getFullYear() - bd.getFullYear()) * 12 + (now.getMonth() - bd.getMonth());
+    if (now.getDate() < bd.getDate()) months--;
+    if (months < 1) {
+      const days = Math.max(0, Math.floor((now - bd) / 86400000));
+      return `${days} дн.`;
+    }
+    if (months < 24) return `${months} мес.`;
+    const years = Math.floor(months / 12);
+    const rem = months % 12;
+    return rem ? `${years} г. ${rem} мес.` : `${years} г.`;
+  }
+
+  function uid(prefix = "id") {
+    return prefix + "_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+  }
+
+  function showToast(msg, type = "") {
+    const wrap = document.getElementById("toastWrap");
+    const el = document.createElement("div");
+    el.className = "toast " + type;
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => { el.remove(); }, 3200);
+  }
+
+  function openModal(title, bodyHtml, footerHtml = "") {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalBody").innerHTML = bodyHtml;
+    document.getElementById("modalFooter").innerHTML = footerHtml;
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("modalBackdrop").classList.remove("open");
+  }
+
+  // Сохранение файла изображения в IndexedDB (как Blob, без огромного Base64 в localStorage)
+  async function savePhotoFile(file) {
+    if (!file) return null;
+    if (!file.type.startsWith("image/")) {
+      showToast("Выберите файл изображения (JPG, PNG, WebP)", "danger");
+      return null;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      showToast("Файл слишком большой (макс. 8 МБ)", "danger");
+      return null;
+    }
+    const id = uid("photo");
+    await idbPut("photos", { id, blob: file, type: file.type, name: file.name });
+    return id;
+  }
+
+  const photoUrlCache = new Map();
+  async function getPhotoUrl(photoId) {
+    if (!photoId) return null;
+    if (photoUrlCache.has(photoId)) return photoUrlCache.get(photoId);
+    const rec = await idbGet("photos", photoId);
+    if (!rec || !rec.blob) return null;
+    const url = URL.createObjectURL(rec.blob);
+    photoUrlCache.set(photoId, url);
+    return url;
+  }
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(blob);
+    });
+  }
+
+  function base64ToBlob(dataUrl, fallbackType = "image/jpeg") {
+    const parts = String(dataUrl).split(",");
+    if (parts.length < 2) return null;
+    const match = parts[0].match(/data:([^;]+);/);
+    const mime = match ? match[1] : fallbackType;
+    const bin = atob(parts[1]);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  function updateBackupBadge() {
+    const el = document.getElementById("sidebarBackupInfo");
+    if (!el) return;
+    if (state.lastBackupAt) {
+      const d = new Date(state.lastBackupAt);
+      el.textContent = "Копия: " + d.toLocaleDateString("ru-RU");
+    } else {
+      el.textContent = "Копия ещё не создавалась";
+    }
+  }
+
+  /* =========================================================
+     5. НАВИГАЦИЯ И ПЕРЕКЛЮЧЕНИЕ ДЕТЕЙ
+     ========================================================= */
+  function renderNav() {
+    const desktopNav = document.getElementById("desktopNav");
+    const drawerNav = document.getElementById("drawerNav");
+    const bottomNav = document.getElementById("bottomNav");
+
+    const fullHtml = NAV_ITEMS.map(item => `
+      <button class="nav-item ${currentRoute === item.id ? "active" : ""}" data-route="${item.id}">
+        <span class="nav-icon">${item.icon}</span>
+        <span>${item.label}</span>
+      </button>
+    `).join("");
+
+    desktopNav.innerHTML = fullHtml;
+    drawerNav.innerHTML = fullHtml;
+
+    const mobilePrimary = NAV_ITEMS.filter(i => i.mobile);
+    bottomNav.innerHTML = mobilePrimary.map(item => `
+      <button class="${currentRoute === item.id ? "active" : ""}" data-route="${item.id}">
+        <span class="nav-icon">${item.icon}</span>
+        <span>${item.label}</span>
+      </button>
+    `).join("");
+
+    document.querySelectorAll("[data-route]").forEach(btn => {
+      btn.addEventListener("click", () => navigate(btn.dataset.route));
+    });
+
+    renderChildSelectors();
+  }
+
+  function renderChildSelectors() {
+    const opts = state.children.map(c =>
+      `<option value="${esc(c.id)}" ${c.id === state.activeChildId ? "selected" : ""}>${esc(c.name)} (${formatAge(c.birthDate)})</option>`
+    ).join("");
+    const dSel = document.getElementById("desktopChildSelect");
+    const mSel = document.getElementById("mobileChildSelect");
+    if (dSel) dSel.innerHTML = opts;
+    if (mSel) mSel.innerHTML = opts;
+    const ch = getActiveChild();
+    const lbl = document.getElementById("mobileChildLabel");
+    if (lbl && ch) lbl.textContent = `${ch.name} • ${formatAge(ch.birthDate)}`;
+  }
+
+  function navigate(route) {
+    currentRoute = route;
+    closeDrawer();
+    renderNav();
+    renderPage();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function openDrawer() {
+    document.getElementById("drawerBackdrop").classList.add("open");
+    document.getElementById("mobileDrawer").classList.add("open");
+  }
+  function closeDrawer() {
+    document.getElementById("drawerBackdrop").classList.remove("open");
+    document.getElementById("mobileDrawer").classList.remove("open");
+  }
+
+  /* =========================================================
+     6. РЕНДЕРИНГ СТРАНИЦ
+     ========================================================= */
+  function renderPage() {
+    const container = document.getElementById("appContent");
+    switch (currentRoute) {
+      case "home": renderHome(container); break;
+      case "child": renderChildProfile(container); break;
+      case "feeding": renderFeeding(container); break;
+      case "dev": renderDev(container); break;
+      case "toys": renderToys(container); break;
+      case "activities": renderActivities(container); break;
+      case "menu": renderMenu(container); break;
+      case "memories": renderMemories(container); break;
+      case "planner": renderPlanner(container); break;
+      case "library": renderLibrary(container); break;
+      case "favorites": renderFavorites(container); break;
+      case "settings": renderSettings(container); break;
+      default: renderHome(container);
+    }
+    hydratePhotos(container);
+  }
+
+  async function hydratePhotos(root) {
+    const imgs = root.querySelectorAll("img[data-photo-id]");
+    for (const img of imgs) {
+      const url = await getPhotoUrl(img.dataset.photoId);
+      if (url) img.src = url;
+    }
+  }
+
+  /* --- ГЛАВНАЯ --- */
+  function renderHome(el) {
+    const child = getActiveChild();
+    const childFeeding = (state.feeding[child?.id]) || {};
+    const foods = getAllFoods();
+    const triedCount = foods.filter(f => ["tried", "regular"].includes(childFeeding[f.id]?.status)).length;
+    const regularCount = foods.filter(f => childFeeding[f.id]?.status === "regular").length;
+    const pct = foods.length ? Math.round((triedCount / foods.length) * 100) : 0;
+
+    const childSkills = (state.skills[child?.id]) || {};
+    const doneSkills = Object.values(childSkills).filter(s => s && s.done).length;
+    const upcomingTasks = state.tasks.filter(t => !t.done).slice(0, 4);
+    const recentMem = state.memories.filter(m => m.childId === child?.id).slice(-2).reverse();
+
+    el.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">MAMA SPACE</h1>
+          <p class="page-subtitle">Всё важное о развитии, питании и детстве — в одном месте.</p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-primary" id="homeQuickBackup">💾 Резервная копия</button>
+          <button class="btn btn-secondary" id="homeAddChildBtn">+ Добавить ребёнка</button>
+        </div>
+      </div>
+
+      ${!state.lastBackupAt ? `
+        <div class="notice notice-warning">
+          <span>⚠️</span>
+          <div><strong>Ваши данные хранятся только в этом браузере.</strong> Очистка данных браузера или смена устройства удалит записи. Регулярно нажимайте «Резервная копия».</div>
+        </div>
+      ` : ""}
+
+      <div class="card card-accent mb-3">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div class="flex items-center gap-3">
+            <div class="avatar">
+              ${child?.photoId ? `<img data-photo-id="${esc(child.photoId)}" alt="${esc(child.name)}">` : esc((child?.name || "М")[0].toUpperCase())}
+            </div>
+            <div>
+              <div style="font-size:20px;font-weight:700;">${esc(child?.name || "Создайте профиль")}</div>
+              <div class="text-sm text-muted">Возраст: <strong>${formatAge(child?.birthDate)}</strong> ${child?.birthDate ? "• " + esc(child.birthDate) : ""}</div>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm" data-goto="child">Открыть карточку →</button>
+        </div>
+      </div>
+
+      <div class="grid grid-4 mb-3">
+        <div class="card" style="cursor:pointer" data-goto="feeding">
+          <div class="stat-val">${triedCount} / ${foods.length}</div>
+          <div class="stat-label">Продуктов попробовали</div>
+          <div class="progress-wrap mt-2"><div class="progress-bar" style="width:${pct}%"></div></div>
+        </div>
+        <div class="card" style="cursor:pointer" data-goto="feeding">
+          <div class="stat-val">${regularCount}</div>
+          <div class="stat-label">Едим регулярно</div>
+        </div>
+        <div class="card" style="cursor:pointer" data-goto="dev">
+          <div class="stat-val">${doneSkills}</div>
+          <div class="stat-label">Отмечено навыков</div>
+        </div>
+        <div class="card" style="cursor:pointer" data-goto="planner">
+          <div class="stat-val">${state.tasks.filter(t => !t.done).length}</div>
+          <div class="stat-label">Активных планов</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>🗓️ Ближайшие планы</span>
+            <button class="btn btn-secondary btn-sm" data-goto="planner">Все</button>
+          </div>
+          ${upcomingTasks.length ? upcomingTasks.map(t => `
+            <div class="list-row">
+              <div>
+                <div class="text-sm font-bold">${esc(t.title)}</div>
+                <div class="text-xs text-muted">${esc(t.date || "")} • ${esc(t.type)}</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" data-toggle-task="${esc(t.id)}">✓</button>
+            </div>
+          `).join("") : `<div class="text-sm text-muted">Все задачи выполнены. Можно добавить новые в планировщике.</div>`}
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>✨ Быстрый переход</span>
+          </div>
+          <div class="grid grid-2" style="gap:10px;">
+            <button class="btn btn-secondary" style="justify-content:flex-start" data-goto="feeding">🥑 Доска прикорма</button>
+            <button class="btn btn-secondary" style="justify-content:flex-start" data-goto="dev">🌱 Навыки развития</button>
+            <button class="btn btn-secondary" style="justify-content:flex-start" data-goto="activities">🎨 Подбор занятий</button>
+            <button class="btn btn-secondary" style="justify-content:flex-start" data-goto="menu">🥣 Меню на неделю</button>
+            <button class="btn btn-secondary" style="justify-content:flex-start" data-goto="toys">🧸 Игротека</button>
+            <button class="btn btn-secondary" style="justify-content:flex-start" data-goto="memories">📸 Воспоминания</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-title">
+          <span>📸 Последние воспоминания</span>
+          <button class="btn btn-secondary btn-sm" data-goto="memories">Альбом</button>
+        </div>
+        ${recentMem.length ? `<div class="grid grid-2">${recentMem.map(m => `
+          <div class="card card-soft" style="padding:12px;">
+            ${m.photoId ? `<img class="photo-thumb mb-2" data-photo-id="${esc(m.photoId)}" alt="${esc(m.title)}">` : ""}
+            <div class="font-bold text-sm">${esc(m.title)}</div>
+            <div class="text-xs text-muted">${esc(m.date)} • ${esc(m.album || "Без альбома")}</div>
+            <div class="text-sm mt-2">${esc(m.note)}</div>
+          </div>
+        `).join("")}</div>` : `<div class="text-sm text-muted">Пока нет записей для этого ребёнка.</div>`}
+      </div>
+    `;
+
+    el.querySelectorAll("[data-goto]").forEach(b => b.addEventListener("click", () => navigate(b.dataset.goto)));
+    el.querySelectorAll("[data-toggle-task]").forEach(b => b.addEventListener("click", async () => {
+      const t = state.tasks.find(x => x.id === b.dataset.toggleTask);
+      if (t) { t.done = true; await saveState(); renderHome(el); showToast("Задача выполнена", "success"); }
+    }));
+    document.getElementById("homeQuickBackup").addEventListener("click", exportBackup);
+    document.getElementById("homeAddChildBtn").addEventListener("click", () => openChildModal());
+  }
+
+  /* --- МОЁ ДИТЯ --- */
+  function renderChildProfile(el) {
+    const child = getActiveChild();
+    el.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Моё дитя</h1>
+          <p class="page-subtitle">Управляйте профилями детей — у каждого своя история развития и прикорма.</p>
+        </div>
+        <button class="btn btn-primary" id="addChildBtn">+ Добавить ребёнка</button>
+      </div>
+
+      <div class="grid grid-2">
+        ${state.children.map(c => `
+          <div class="card ${c.id === state.activeChildId ? "card-accent" : ""}">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="avatar">
+                ${c.photoId ? `<img data-photo-id="${esc(c.photoId)}" alt="${esc(c.name)}">` : esc((c.name || "М")[0].toUpperCase())}
+              </div>
+              <div>
+                <div style="font-size:18px;font-weight:700;">${esc(c.name)}</div>
+                <div class="text-sm text-muted">${formatAge(c.birthDate)} ${c.birthDate ? "• " + esc(c.birthDate) : ""}</div>
+                ${c.id === state.activeChildId ? `<span class="badge badge-accent mt-2">Активный профиль</span>` : ""}
+              </div>
+            </div>
+            ${c.gender ? `<div class="text-sm mb-2"><strong>Пол:</strong> ${esc(c.gender)}</div>` : ""}
+            <div class="text-sm text-muted mb-3">${esc(c.notes || "Нет заметок")}</div>
+            <div class="flex gap-2 flex-wrap">
+              ${c.id !== state.activeChildId ? `<button class="btn btn-primary btn-sm" data-select-child="${esc(c.id)}">Выбрать</button>` : ""}
+              <button class="btn btn-secondary btn-sm" data-edit-child="${esc(c.id)}">Редактировать</button>
+              ${state.children.length > 1 ? `<button class="btn btn-danger btn-sm" data-del-child="${esc(c.id)}">Удалить</button>` : ""}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    document.getElementById("addChildBtn").addEventListener("click", () => openChildModal());
+    el.querySelectorAll("[data-select-child]").forEach(b => b.addEventListener("click", async () => {
+      state.activeChildId = b.dataset.selectChild;
+      await saveState();
+      renderNav();
+      renderChildProfile(el);
+      showToast("Профиль переключён");
+    }));
+    el.querySelectorAll("[data-edit-child]").forEach(b => b.addEventListener("click", () => {
+      const c = state.children.find(x => x.id === b.dataset.editChild);
+      if (c) openChildModal(c);
+    }));
+    el.querySelectorAll("[data-del-child]").forEach(b => b.addEventListener("click", () => {
+      const c = state.children.find(x => x.id === b.dataset.delChild);
+      if (!c) return;
+      openModal("Удалить профиль?", `<p class="text-sm">Профиль <strong>${esc(c.name)}</strong> и его отображение будут удалены.</p>`,
+        `<button class="btn btn-secondary" onclick="window.closeModal()">Отмена</button>
+         <button class="btn btn-danger" id="confirmDelChildBtn">Удалить</button>`);
+      document.getElementById("confirmDelChildBtn").addEventListener("click", async () => {
+        state.children = state.children.filter(x => x.id !== c.id);
+        if (state.activeChildId === c.id) state.activeChildId = state.children[0]?.id || null;
+        await saveState();
+        closeModal();
+        renderNav();
+        renderChildProfile(el);
+        showToast("Профиль удалён");
+      });
+    }));
+  }
+
+  function openChildModal(existing = null) {
+    openModal(
+      existing ? "Редактировать профиль" : "Новый профиль ребёнка",
+      `
+        <div class="form-group">
+          <label class="form-label">Имя *</label>
+          <input type="text" id="chName" value="${esc(existing?.name || "")}" placeholder="Например, София">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Дата рождения</label>
+          <input type="date" id="chBirth" value="${esc(existing?.birthDate || "")}">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Пол (необязательно)</label>
+          <select id="chGender">
+            <option value="" ${!existing?.gender ? "selected" : ""}>Не указывать</option>
+            <option value="Девочка" ${existing?.gender === "Девочка" ? "selected" : ""}>Девочка</option>
+            <option value="Мальчик" ${existing?.gender === "Мальчик" ? "selected" : ""}>Мальчик</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Фотография</label>
+          <input type="file" id="chPhoto" accept="image/*">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Заметки</label>
+          <textarea id="chNotes" placeholder="Особенности, любимые сказки, рост/вес...">${esc(existing?.notes || "")}</textarea>
+        </div>
+      `,
+      `<button class="btn btn-secondary" onclick="window.closeModal()">Отмена</button>
+       <button class="btn btn-primary" id="saveChildModalBtn">Сохранить</button>`
+    );
+
+    document.getElementById("saveChildModalBtn").addEventListener("click", async () => {
+      const name = document.getElementById("chName").value.trim();
+      if (!name) { showToast("Введите имя ребёнка", "danger"); return; }
+      const file = document.getElementById("chPhoto").files[0];
+      let photoId = existing?.photoId || null;
+      if (file) {
+        const saved = await savePhotoFile(file);
+        if (saved) photoId = saved;
+      }
+      const data = {
+        id: existing ? existing.id : uid("child"),
+        name,
+        birthDate: document.getElementById("chBirth").value,
+        gender: document.getElementById("chGender").value,
+        notes: document.getElementById("chNotes").value.trim(),
+        photoId
+      };
+      if (existing) {
+        const idx = state.children.findIndex(x => x.id === existing.id);
+        state.children[idx] = data;
+      } else {
+        state.children.push(data);
+        state.activeChildId = data.id;
+      }
+      await saveState();
+      closeModal();
+      renderNav();
+      renderPage();
+      showToast("Профиль сохранён", "success");
+    });
+  }
+
+  /* --- ИНТЕРАКТИВНАЯ ДОСКА ПРИКОРМА --- */
+  function renderFeeding(el) {
+    const child = getActiveChild();
+    const childMap = state.feeding[child?.id] || {};
+    const allFoods = getAllFoods();
+
+    // Статистика
+    const total = allFoods.length;
+    const tried = allFoods.filter(f => childMap[f.id]?.status === "tried").length;
+    const regular = allFoods.filter(f => childMap[f.id]?.status === "regular").length;
+    const excluded = allFoods.filter(f => childMap[f.id]?.status === "excluded").length;
+    const notTried = total - tried - regular - excluded;
+    const pct = total ? Math.round(((tried + regular) / total) * 100) : 0;
+
+    // Фильтрация
+    const q = ui.foodSearch.trim().toLowerCase();
+    const filtered = allFoods.filter(f => {
+      if (ui.foodCat !== "Все" && f.cat !== ui.foodCat) return false;
+      if (ui.foodAge !== "Все" && !String(f.age).includes(ui.foodAge)) return false;
+      const rec = childMap[f.id] || { status: "none", note: "" };
+      if (ui.foodStatus === "tried" && !["tried", "regular"].includes(rec.status)) return false;
+      if (ui.foodStatus === "none" && rec.status !== "none") return false;
+      if (ui.foodStatus === "regular" && rec.status !== "regular") return false;
+      if (ui.foodStatus === "notes" && !rec.note) return false;
+      if (q && !f.name.toLowerCase().includes(q) && !f.cat.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const statusOptions = (val) => `
+      <option value="none" ${val === "none" ? "selected" : ""}>Не пробовали</option>
+      <option value="tried" ${val === "tried" ? "selected" : ""}>Пробовали</option>
+      <option value="regular" ${val === "regular" ? "selected" : ""}>Едим регулярно</option>
+      <option value="excluded" ${val === "excluded" ? "selected" : ""}>Временно исключили</option>
+    `;
+
+    el.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Доска прикорма</h1>
+          <p class="page-subtitle">Профиль: <strong>${esc(child?.name || "")}</strong> • Визуальная база продуктов с заметками и безопасностью.</p>
+        </div>
+        <button class="btn btn-primary" id="addCustomFoodBtn">+ Свой продукт</button>
+      </div>
+
+      <div class="notice">
+        <span>ℹ️</span>
+        <div><strong>Начало прикорма зависит от готовности ребёнка и индивидуальных рекомендаций медицинского специалиста.</strong> Возрастные ориентиры не являются обязательной последовательностью. Особое внимание уделяйте безопасной текстуре и потенциальным аллергенам.</div>
+      </div>
+
+      <div class="grid grid-4 mb-3">
+        <div class="card"><div class="stat-val">${total}</div><div class="stat-label">Всего продуктов</div></div>
+        <div class="card"><div class="stat-val" style="color:var(--success)">${tried + regular}</div><div class="stat-label">Попробовали (${pct}%)</div>
+          <div class="progress-wrap mt-2"><div class="progress-bar" style="width:${pct}%"></div></div>
+        </div>
+        <div class="card"><div class="stat-val">${notTried}</div><div class="stat-label">Не пробовали</div></div>
+        <div class="card"><div class="stat-val" style="color:var(--accent)">${regular}</div><div class="stat-label">Едим регулярно</div></div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="toolbar">
+          <div class="search-box">
+            <input type="search" id="foodSearchInput" placeholder="Поиск продукта (например, кабачок, брокколи...)" value="${esc(ui.foodSearch)}">
+          </div>
+          <select id="foodStatusFilter" style="width:auto;min-width:165px;">
+            <option value="all" ${ui.foodStatus === "all" ? "selected" : ""}>Все статусы</option>
+            <option value="tried" ${ui.foodStatus === "tried" ? "selected" : ""}>Пробовали / Регулярно</option>
+            <option value="none" ${ui.foodStatus === "none" ? "selected" : ""}>Не пробовали</option>
+            <option value="regular" ${ui.foodStatus === "regular" ? "selected" : ""}>Едим регулярно</option>
+            <option value="notes" ${ui.foodStatus === "notes" ? "selected" : ""}>Есть заметки</option>
+          </select>
+          <select id="foodAgeFilter" style="width:auto;min-width:130px;">
+            <option value="Все" ${ui.foodAge === "Все" ? "selected" : ""}>Любой возраст</option>
+            <option value="4–6" ${ui.foodAge === "4–6" ? "selected" : ""}>4–6 мес</option>
+            <option value="6+" ${ui.foodAge === "6+" ? "selected" : ""}>6+ мес</option>
+            <option value="7–9" ${ui.foodAge === "7–9" ? "selected" : ""}>7–9 мес</option>
+            <option value="12+" ${ui.foodAge === "12+" ? "selected" : ""}>12+ мес</option>
+          </select>
+        </div>
+        <div class="chips" style="margin-bottom:0;">
+          ${["Все", ...FOOD_CATEGORIES].map(cat => `
+            <button class="chip ${ui.foodCat === cat ? "active" : ""}" data-food-cat="${esc(cat)}">${esc(cat)}</button>
+          `).join("")}
+        </div>
+      </div>
+
+      ${filtered.length === 0 ? `<div class="card empty-state"><div class="emoji">🥑</div>Ничего не найдено по выбранным фильтрам.</div>` : `
+        <!-- Desktop Table -->
+        <div class="feeding-table-wrap">
+          <table class="feeding-table">
+            <thead>
+              <tr>
+                <th style="width:32%">Название продукта</th>
+                <th style="width:12%">Возраст</th>
+                <th style="width:22%">Статус и дата</th>
+                <th>Заметка</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(f => {
+                const rec = childMap[f.id] || { status: "none", date: "", note: "" };
+                const cls = "status-" + rec.status;
+                return `
+                  <tr>
+                    <td>
+                      <div class="food-cell">
+                        <div class="food-emoji">${esc(f.emoji || "🥗")}</div>
+                        <div>
+                          <div class="food-name">${esc(f.name)}</div>
+                          <div class="text-xs text-muted">${esc(f.cat)}</div>
+                          <div class="food-flags">
+                            ${f.allergen ? `<span class="badge badge-warning">Аллерген</span>` : ""}
+                            ${f.choke ? `<span class="badge badge-danger">Подача!</span>` : ""}
+                            ${f.limit ? `<span class="badge badge-danger">Ограничение</span>` : ""}
+                          </div>
+                          ${f.safety ? `<div class="text-xs text-muted mt-2">${esc(f.safety)}</div>` : ""}
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge">${esc(f.age)}</span></td>
+                    <td>
+                      <select class="status-select ${cls}" data-food-status="${esc(f.id)}">${statusOptions(rec.status)}</select>
+                      ${rec.status !== "none" ? `<input type="date" class="mt-2" style="padding:6px 8px;font-size:12px;" value="${esc(rec.date || "")}" data-food-date="${esc(f.id)}">` : ""}
+                    </td>
+                    <td>
+                      <textarea class="food-note-input" placeholder="Например: Попробовали 12 числа, хорошо перенёс..." data-food-note="${esc(f.id)}">${esc(rec.note || "")}</textarea>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Mobile Cards -->
+        <div class="feeding-mobile-list">
+          ${filtered.map(f => {
+            const rec = childMap[f.id] || { status: "none", date: "", note: "" };
+            const isOpen = !!ui.openFoodNotes[f.id] || !!rec.note;
+            return `
+              <div class="food-m-card">
+                <div class="food-m-top">
+                  <div class="food-cell">
+                    <div class="food-emoji">${esc(f.emoji || "🥗")}</div>
+                    <div>
+                      <div class="food-name">${esc(f.name)}</div>
+                      <div class="text-xs text-muted">${esc(f.age)} • ${esc(f.cat)}</div>
+                      <div class="food-flags">
+                        ${f.allergen ? `<span class="badge badge-warning">Аллерген</span>` : ""}
+                        ${f.choke ? `<span class="badge badge-danger">Подача!</span>` : ""}
+                        ${f.limit ? `<span class="badge badge-danger">Ограничение</span>` : ""}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-2">
+                  <select class="status-select status-${rec.status}" data-food-status="${esc(f.id)}">${statusOptions(rec.status)}</select>
+                  ${rec.status !== "none" ? `<input type="date" class="mt-2" value="${esc(rec.date || "")}" data-food-date="${esc(f.id)}">` : ""}
+                </div>
+                ${f.safety ? `<div class="text-xs text-muted mt-2">⚠️ ${esc(f.safety)}</div>` : ""}
+                <button class="food-m-note-toggle" data-toggle-note="${esc(f.id)}">${isOpen ? "Скрыть заметку" : "+ Добавить заметку"}</button>
+                <div class="${isOpen ? "" : "hidden"} mt-2">
+                  <textarea class="food-note-input" placeholder="Заметка о реакции и вкусе..." data-food-note="${esc(f.id)}">${esc(rec.note || "")}</textarea>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `}
+    `;
+
+    // События фильтров
+    document.getElementById("foodSearchInput").addEventListener("input", (e) => {
+      ui.foodSearch = e.target.value;
+      renderFeeding(el);
+      const inp = document.getElementById("foodSearchInput");
+      inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+    });
+    document.getElementById("foodStatusFilter").addEventListener("change", (e) => { ui.foodStatus = e.target.value; renderFeeding(el); });
+    document.getElementById("foodAgeFilter").addEventListener("change", (e) => { ui.foodAge = e.target.value; renderFeeding(el); });
+    el.querySelectorAll("[data-food-cat]").forEach(b => b.addEventListener("click", () => { ui.foodCat = b.dataset.foodCat; renderFeeding(el); }));
+    el.querySelectorAll("[data-toggle-note]").forEach(b => b.addEventListener("click", () => {
+      ui.openFoodNotes[b.dataset.toggleNote] = !ui.openFoodNotes[b.dataset.toggleNote];
+      renderFeeding(el);
+    }));
+
+    // Обновление статуса продукта
+    el.querySelectorAll("[data-food-status]").forEach(sel => {
+      sel.addEventListener("change", async (e) => {
+        const fid = sel.dataset.foodStatus;
+        if (!state.feeding[child.id]) state.feeding[child.id] = {};
+        const prev = state.feeding[child.id][fid] || { status: "none", date: "", note: "" };
+        const nextStatus = e.target.value;
+        state.feeding[child.id][fid] = {
+          ...prev,
+          status: nextStatus,
+          date: nextStatus !== "none" ? (prev.date || new Date().toISOString().slice(0, 10)) : "",
+          updatedAt: new Date().toISOString()
+        };
+        await saveState();
+        renderFeeding(el);
+        showToast("Статус сохранён", "success");
+      });
+    });
+
+    // Обновление даты
+    el.querySelectorAll("[data-food-date]").forEach(inp => {
+      inp.addEventListener("change", async (e) => {
+        const fid = inp.dataset.foodDate;
+        if (!state.feeding[child.id]) state.feeding[child.id] = {};
+        const prev = state.feeding[child.id][fid] || { status: "tried", date: "", note: "" };
+        state.feeding[child.id][fid] = { ...prev, date: e.target.value, updatedAt: new Date().toISOString() };
+        await saveState();
+      });
+    });
+
+    // Обновление заметки (debounce)
+    let noteTimer = null;
+    el.querySelectorAll("[data-food-note]").forEach(ta => {
+      ta.addEventListener("input", (e) => {
+        const fid = ta.dataset.foodNote;
+        if (!state.feeding[child.id]) state.feeding[child.id] = {};
+        const prev = state.feeding[child.id][fid] || { status: "none", date: "", note: "" };
+        state.feeding[child.id][fid] = { ...prev, note: e.target.value, updatedAt: new Date().toISOString() };
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(() => saveState(), 350);
+      });
+    });
+
+    document.getElementById("addCustomFoodBtn").addEventListener("click", openAddFoodModal);
+  }
+
+  function openAddFoodModal() {
+    openModal("Добавить свой продукт", `
+      <div class="form-group">
+        <label class="form-label">Название *</label>
+        <input type="text" id="cfName" placeholder="Например, пастернак">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Категория</label>
+        <select id="cfCat">${FOOD_CATEGORIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Возрастной ориентир</label>
+        <input type="text" id="cfAge" value="6+ мес">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Безопасность / подача</label>
+        <input type="text" id="cfSafety" placeholder="Например, отварить до мягкости">
+      </div>
+    `, `<button class="btn btn-secondary" onclick="window.closeModal()">Отмена</button>
+        <button class="btn btn-primary" id="saveCustomFoodBtn">Добавить</button>`);
+
+    document.getElementById("saveCustomFoodBtn").addEventListener("click", async () => {
+      const name = document.getElementById("cfName").value.trim();
+      if (!name) { showToast("Введите название продукта", "danger"); return; }
+      state.customFoods.push({
+        id: uid("cfood"),
+        name,
+        cat: document.getElementById("cfCat").value,
+        age: document.getElementById("cfAge").value.trim() || "Требует проверки",
+        emoji: "🥄",
+        safety: document.getElementById("cfSafety").value.trim() || "Рекомендации по подаче требуют индивидуальной проверки."
+      });
+      await saveState();
+      closeModal();
+      renderPage();
+      showToast("Продукт добавлен на доску", "success");
+    });
+  }
+
+  /* --- РАЗВИТИЕ --- */
+  function renderDev(el) {
+    const child = getActiveChild();
+    const skillMap = state.skills[child?.id] || {};
+    const skills = getAllSkills().filter(s => s.age === ui.devAge && (ui.devCat === "Все" || s.cat === ui.devCat));
+
+    el.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Развитие ребёнка</h1>
+          <p class="page-subtitle">Ориентировочные этапы навыков для профиля <strong>${esc(child?.name || "")}</strong>.</p>
+        </div>
+        <button class="btn btn-primary" id="addCustomSkillBtn">+ Свой навык</button>
+      </div>
+
+      <div class="notice">
+        <span>🌱</span>
+        <div>Этапы развития носят <strong>ориентировочный характер</strong> и не являются обязательными нормами или инструментом диагностики.</div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="chips">${DEV_AGES.map(a => `<button class="chip ${ui.devAge === a ? "active" : ""}" data-dev-age="${esc(a)}">${esc(a)}</button>`).join("")}</div>
+        <select id="devCatSelect" style="max-width:260px;">
+          <option value="Все">Все категории навыков</option>
+          ${DEV_CATEGORIES.map(c => `<option value="${esc(c)}" ${ui.devCat === c ? "selected" : ""}>${esc(c)}</option>`).join("")}
+        </select>
+      </div>
+
+      <div class="card">
+        ${skills.length ? skills.map(s => {
+          const rec = skillMap[s.id] || { done: false, date: "", note: "" };
+          return `
+            <div class="list-row">
+              <div class="flex items-start gap-3" style="flex:1;">
+                <input type="checkbox" style="width:20px;height:20px;margin-top:2px;cursor:pointer;" ${rec.done ? "checked" : ""} data-skill-check="${esc(s.id)}">
+                <div style="flex:1;">
+                  <div class="font-bold text-sm" style="${rec.done ? "text-decoration:line-through;color:var(--text-muted);" : ""}">${esc(s.title)}</div>
+                  <div class="text-xs text-muted">${esc(s.cat)} • ${esc(s.age)}</div>
+                  ${rec.done ? `
+                    <div class="flex gap-2 flex-wrap mt-2">
+                      <input type="date" style="width:auto;padding:5px 8px;font-size:12px;" value="${esc(rec.date || "")}" data-skill-date="${esc(s.id)}">
+                      <input type="text" style="flex:1;min-width:160px;padding:5px 8px;font-size:12px;" placeholder="Комментарий..." value="${esc(rec.note || "")}" data-skill-note="${esc(s.id)}">
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="empty-state">Нет навыков в выбранном фильтре. Можно добавить свой навык.</div>`}
+      </div>
+    `;
+
+    el.querySelectorAll("[data-dev-age]").forEach(b => b.addEventListener("click", () => { ui.devAge = b.dataset.devAge; renderDev(el); }));
+    document.getElementById("devCatSelect").addEventListener("change", (e) => { ui.devCat = e.target.value; renderDev(el); });
+    el.querySelectorAll("[data-skill-check]").forEach(cb => cb.addEventListener("change", async () => {
+      const sid = cb.dataset.skillCheck;
+      if (!state.skills[child.id]) state.skills[child.id] = {};
+      const prev = state.skills[child.id][sid] || {};
+      state.skills[child.id][sid] = {
+        done: cb.checked,
+        date: cb.checked ? (prev.date || new Date().toISOString().slice(0, 10)) : "",
+        note: prev.note || ""
+      };
+      await saveState();
+      renderDev(el);
+    }));
+    el.querySelectorAll("[data-skill-date]").forEach(inp => inp.addEventListener("change", async () => {
+      state.skills[child.id][inp.dataset.skillDate].date = inp.value;
+      await saveState();
+    }));
+    el.querySelectorAll("[data-skill-note]").forEach(inp => inp.addEventListener("change", async () => {
+      state.skills[child.id][inp.dataset.skillNote].note = inp.value;
+      await saveState();
+    }));
+    document.getElementById("addCustomSkillBtn").addEventListener("click", () => {
+      openModal("Добавить свой навык", `
+        <div class="form-group"><label class="form-label">Название *</label><input type="text" id="csTitle" placeholder="Например, сам держит ложку"></div>
+        <div class="form-group"><label class="form-label">Возраст</label><select id="csAge">${DEV_AGES.map(a => `<option ${a === ui.devAge ? "selected" : ""}>${a}</option>`).join("")}</select></div>
+        <div class="form-group"><label class="form-label">Категория</label><select id="csCat">${DEV_CATEGORIES.map(c => `<option>${c}</option>`).join("")}</select></div>
+      `, `<button class="btn btn-secondary" onclick="window.closeModal()">Отмена</button><button class="btn btn-primary" id="saveCsBtn">Сохранить</button>`);
+      document.getElementById("saveCsBtn").addEventListener("click", async () => {
+        const title = document.getElementById("csTitle").value.trim();
+        if (!title) return;
+        state.customSkills.push({ id: uid("sk"), title, age: document.getElementById("csAge").value, cat: document.getElementById("csCat").value });
+        await saveState(); closeModal(); renderDev(el); showToast("Навык добавлен", "success");
+      });
+    });
+  }
+
+  /* --- ИГРОТЕКА --- */
+  function renderToys(el) {
+    const q = ui.toySearch.trim().toLowerCase();
+    const cats = ["Все", "Игры без покупок", "Сенсорные игрушки", "Игрушки для моторики", "Логика", "Конструкторы", "Пазлы", "Творчество", "Книги"];
+    const filtered = DEFAULT_TOYS.filter(t => {
+      if (ui.toyCat !== "Все" && t.cat !== ui.toyCat) return false;
+      if (q && !t.name.toLowerCase().includes(q) && !t.desc.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    el.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Игротека</h1>
+          <p class="page-subtitle">Каталог развивающих игрушек и игр из того, что уже есть дома.</p>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="toolbar">
+          <div class="search-box"><input type="search" id="toySearch" placeholder="Поиск игрушек..." value="${esc(ui.toySearch)}"></div>
+        </div>
+        <div class="chips" style="margin-bottom:0;">
+          ${cats.map(c => `<button class="chip ${ui.toyCat === c ? "active" : ""}" data-toy-cat="${esc(c)}">${esc(c)}</button>`).join("")}
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        ${filtered.map(t => {
+          const isFav = state.favorites.toys.includes(t.id);
+          const inMy = state.myToys.includes(t.id);
+          return `
+            <div class="card flex" style="flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span style="font-size:32px;">${t.emoji}</span>
+                  <span class="badge">${esc(t.age)}</span>
+                </div>
+                <div class="font-bold">${esc(t.name)}</div>
+                <div class="text-xs text-muted mb-2">${esc(t.cat)}</div>
+                <p class="text-sm text-muted mb-3">${esc(t.desc)}</p>
+              </div>
+              <div class="flex gap-2 flex-wrap">
+                <button class="btn btn-secondary btn-sm" data-open-toy="${t.id}">Подробнее</button>
+                <button class="btn btn-sm ${inMy ? "btn-primary" : "btn-outline"}" data-my-toy="${t.id}">${inMy ? "✓ В моих" : "+ Мои"}</button>
+                <button class="btn btn-secondary btn-sm" data-fav-toy="${t.id}">${isFav ? "❤️" : "🤍"}</button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    document.getElementById("toySearch").addEventListener("input", e => { ui.toySearch = e.target.value; renderToys(el); });
+    el.querySelectorAll("[data-toy-cat]").forEach(b => b.addEventListener("click", () => { ui.toyCat = b.dataset.toyCat; renderToys(el); }));
+    el.querySelectorAll("[data-fav-toy]").forEach(b => b.addEventListener("click", async () => {
+      toggleFav("toys", b.dataset.favToy); await saveState(); renderToys(el);
+    }));
+    el.querySelectorAll("[data-my-toy]").forEach(b => b.addEventListener("click", async () => {
+      const id = b.dataset.myToy;
+      if (state.myToys.includes(id)) state.myToys = state.myToys.filter(x => x !== id);
+      else state.myToys.push(id);
+      await saveState(); renderToys(el); showToast("Список «Мои игрушки» обновлён");
+    }));
+    el.querySelectorAll("[data-open-toy]").forEach(b => b.addEventListener("click", () => {
+      const t = DEFAULT_TOYS.find(x => x.id === b.dataset.openToy);
+      if (!t) return;
+      openModal(`${t.emoji} ${t.name}`, `
+        <div class="mb-2"><span class="badge">${esc(t.age)}</span> <span class="badge">${esc(t.cat)}</span></div>
+        <p class="text-sm mb-3">${esc(t.desc)}</p>
+        <div class="text-sm mb-2"><strong>Развивает:</strong> ${esc(t.skills)}</div>
+        <div class="text-sm mb-2"><strong>Как использовать:</strong> ${esc(t.how)}</div>
+        <div class="text-sm mb-2"><strong>Варианты игр:</strong> ${esc(t.games)}</div>
+        <div class="notice notice-warning mt-3"><span>⚠️</span><div><strong>Безопасность:</strong> ${esc(t.safety)}</div></div>
+      `, `<button class="btn btn-primary" onclick="window.closeModal()">Понятно</button>`);
+    }));
+  }
+
+  /* --- ПОДБОР ЗАНЯТИЙ --- */
+  function renderActivities(el) {
+    const filtered = DEFAULT_ACTIVITIES.filter(a => {
+      if (ui.actSkill !== "Все" && a.skill !== ui.actSkill) return false;
+      if (ui.actHomeOnly && !a.home) return false;
+      return true;
+    });
+
+    el.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Подбор занятий</h1>
+          <p class="page-subtitle">Идеи для игр дома и развития ключевых навыков.</p>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="toolbar" style="margin-bottom:0;">
+          <select id="actSkillFilter" style="width:auto;min-width:190px;">
+            <option value="Все">Любой навык</option>
+            ${["Сенсорное развитие", "Моторика", "Социальные навыки", "Внимание"].map(s => `<option ${ui.actSkill === s ? "selected" : ""}>${s}</option>`).join("")}
+          </select>
+          <label class="flex items-center gap-2 text-sm" style="cursor:pointer;">
+            <input type="checkbox" id="actHomeCheck" ${ui.actHomeOnly ? "checked" : ""} style="width:18px;height:18px;">
+            Из того, что есть дома
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        ${filtered.map(a => {
+          const fav = state.favorites.activities.includes(a.id);
+          return `
+            <div class="card">
+              <div class="flex items-center justify-between mb-2">
+                <span class="badge badge-accent">${esc(a.age)}</span>
+                <span class="text-xs text-muted">⏱ ${esc(a.time)}</span>
+              </div>
+              <div class="font-bold mb-2">${esc(a.title)}</div>
+              <div class="text-xs text-muted mb-2"><strong>Цель:</strong> ${esc(a.skill)} • <strong>Материалы:</strong> ${esc(a.materials)}</div>
+              <div class="text-sm mb-3" style="white-space:pre-line;">${esc(a.steps)}</div>
+              <div class="text-xs text-muted mb-2"><strong>Усложнить:</strong> ${esc(a.harder)}</div>
+              <div class="text-xs mb-3" style="color:var(--warning);"><strong>Безопасность:</strong> ${esc(a.safety)}</div>
+              <button class="btn btn-secondary btn-sm" data-fav-act="${a.id}">${fav ? "❤️ В избранном" : "🤍 В избранное"}</button>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    document.getElementById("actSkillFilter").addEventListener("change", e => { ui.actSkill = e.target.value; renderActivities(el); });
+    document.getElementById("actHomeCheck").addEventListener("change", e => { ui.actHomeOnly = e.target.checked; renderActivities(el); });
+    el.querySelectorAll("[data-fav-act]").forEach(b => b.addEventListener("click", async () => {
+      toggleFav("activities", b.dataset.favAct); await saveState(); renderActivities(el);
+    }));
+  }
+
+  /* --- ПИТАНИЕ И МЕНЮ --- */
+  function renderMenu(el) {
+    const days = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+    const meals = ["Завтрак", "Обед", "Полдник", "Ужин"];
+
+    el.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Питание и меню</h1>
+          <p class="page-subtitle">Планировщик меню на неделю (1–3 года), рецепты и список покупок.</p>
+        </div>
+        <button class="btn btn-primary" id="addRecipeBtn">+ Новый рецепт</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab ${ui.menuTab === "week" ? "active" : ""}" data-mtab="week">Меню на неделю</button>
+        <button class="tab ${ui.menuTab === "recipes" ? "active" : ""}" data-mtab="recipes">Рецепты (${state.recipes.length})</button>
+        <button class="tab ${ui.menuTab === "shop" ? "active" : ""}" data-mtab="shop">Список покупок (${state.shoppingList.length})</button>
+      </div>
+
+      ${ui.menuTab === "week" ? `
+        <div class="grid grid-2">
+          ${days.map(d => `
+            <div class="card">
+              <div class="card-title">${d}</div>
+              ${meals.map(m => {
+                const val = state.mealPlan[d]?.[m] || "";
+                return `
+                  <div class="form-group" style="margin-bottom:8px;">
+                    <label class="text-xs text-muted">${m}</label>
+                    <input type="text" placeholder="Записать блюдо..." value="${esc(val)}" data-mp-day="${d}" data-mp-meal="${m}" style="padding:7px 10px;font-size:13px;">
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `).join("")}
+        </div>
+      ` : ui.menuTab === "recipes" ? `
+        <div class="grid grid-2">
+          ${state.recipes.map(r => `
+            <div class="card">
+              <div class="flex items-center justify-between mb-2">
+                <div class="font-bold">${esc(r.title)}</div>
+                <span class="badge">${esc(r.meal)}</span>
+              </div>
+              <div class="text-xs text-muted mb-2"><strong>Ингредиенты:</strong> ${esc(r.ingredients)}</div>
+              <div class="text-sm mb-3">${esc(r.steps)}</div>
+              <div class="flex gap-2">
+                <button class="btn btn-secondary btn-sm" data-fav-rec="${r.id}">${state.favorites.recipes.includes(r.id) ? "❤️" : "🤍"}</button>
+                <button class="btn btn-danger btn-sm" data-del-rec="${r.id}">Удалить</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      ` : `
+        <div class="card">
+          <div class="toolbar">
+            <input type="text" id="shopInput" placeholder="Добавить продукт в список покупок..." style="flex:1;">
+            <button class="btn btn-primary" id="addShopBtn">Добавить</button>
+          </div>
+          ${state.shoppingList.length ? state.shoppingList.map(item => `
+            <div class="list-row">
+              <label class="flex items-center gap-2" style="cursor:pointer;">
+                <input type="checkbox" ${item.done ? "checked" : ""} data-shop-toggle="${item.id}" style="width:18px;height:18px;">
+                <span style="${item.done ? "text-decoration:line-through;color:var(--text-muted);" : ""}">${esc(item.text)}</span>
+              </label>
+              <button class="btn btn-secondary btn-sm" data-shop-del="${item.id}">✕</button>
+            </div>
+          `).join("") : `<div class="text-sm text-muted">Список покупок пуст.</div>`}
+        </div>
+      `}
+    `;
+
+    el.querySelectorAll("[data-mtab]").forEach(b => b.addEventListener("click", () => { ui.menuTab = b.dataset.mtab; renderMenu(el); }));
+    el.querySelectorAll("[data-mp-day]").forEach(inp => inp.addEventListener("change", async () => {
+      const d = inp.dataset.mpDay, m = inp.dataset.mpMeal;
+      if (!state.mealPlan[d]) state.mealPlan[d] = {};
+      state.mealPlan[d][m] = inp.value;
+      await saveState();
+    }));
+    el.querySelectorAll("[data-fav-rec]").forEach(b => b.addEventListener("click", async () => {
+      toggleFav("recipes", b.dataset.favRec); await saveState(); renderMenu(el);
+    }));
+    el.querySelectorAll("[data-del-rec]").forEach(b => b.addEventListener("click", async () => {
+      state.recipes = state.recipes.filter(r => r.id !== b.dataset.delRec); await saveState(); renderMenu(el);
+    }));
+    const addShopBtn = document.getElementById("addShopBtn");
+    if (addShopBtn) addShopBtn.addEventListener("click", async () => {
+      const text = document.getElementById("shopInput").value.trim();
+      if (!text) return;
+      state.shoppingList.push({ id: uid("shop"), text, done: false });
+      await saveState(); renderMenu(el);
+    });
+    el.querySelectorAll("[data-shop-toggle]").forEach(cb => cb.addEventListener("change", async () => {
+      const it = state.shoppingList.find(x => x.id === cb.dataset.shopToggle);
+      if (it) { it.done = cb.checked; await saveState(); renderMenu(el); }
+    }));
+    el.querySelectorAll("[data-shop-del]").forEach(b => b.addEventListener("click", async () => {
+      state.shoppingList = state.shoppingList.filter(x => x.id !== b.dataset.shopDel);
+      await saveState(); renderMenu(el);
+    }));
+
+    document.getElementById("addRecipeBtn").addEventListener("click", () => {
+      openModal("Новый рецепт", `
+        <div class="form-group"><label class="form-label">Название блюда *</label><input type="text" id="rcTitle"></div>
+        <div class="form-group"><label class="form-label">Приём пищи</label><select id="rcMeal">${meals.map(m => `<option>${m}</option>`).join("")}</select></div>
+        <div class="form-group"><label class="form-label">Ингредиенты</label><textarea id="rcIng"></textarea></div>
+        <div class="form-group"><label class="form-label">Приготовление</label><textarea id="rcSteps"></textarea></div>
+      `, `<button class="btn btn-secondary" onclick="window.closeModal()">Отмена</button><button class="btn btn-primary" id="saveRcBtn">Сохранить</button>`);
+      document.getElementById("saveRcBtn").addEventListener("click", async () => {
+        const title = document.getElementById("rcTitle").value.trim();
+        if (!title) return;
+        state.recipes.push({
+          id: uid("rec"), title, meal: document.getElementById("rcMeal").value,
+          ingredients: document.getElementById("rcIng").value.trim(),
+          steps: document.getElementById("rcSteps").value.trim()
+        });
+        await saveState(); closeModal(); renderMenu(el); showToast("Рецепт сохранён", "success");
+      });
+    });
+  }
+
+  /* --- ВОСПОМИНАНИЯ --- */
+  function renderMemories(el) {
+    const child = getActiveChild();
+    const list = state.memories.filter(m => m.childId === child?.id).slice().reverse();
+
+    el.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Воспоминания</h1>
+          <p class="page-subtitle">Семейный дневник для профиля <strong>${esc(child?.name || "")}</strong>.</p>
+        </div>
+        <button class="btn btn-primary" id="addMemBtn">+ Добавить момент</button>
+      </div>
+
+      ${list.length ? `<div class="grid grid-3">
+        ${list.map(m => `
+          <div class="card">
+            ${m.photoId ? `<img class="photo-thumb mb-2" data-photo-id="${esc(m.photoId)}" alt="${esc(m.title)}">` : ""}
+            <div class="font-bold">${esc(m.title)}</div>
+            <div class="text-xs text-muted mb-2">${esc(m.date)} • ${esc(m.album || "Общий альбом")}</div>
+            <p class="text-sm mb-3">${esc(m.note)}</p>
+            <button class="btn btn-danger btn-sm" data-del-mem="${esc(m.id)}">Удалить</button>
+          </div>
+        `).join("")}
+      </div>` : `<div class="card empty-state"><div class="emoji">📸</div>Здесь появятся первые слова, шаги, зубки и тёплые фотографии.</div>`}
+    `;
+
+    el.querySelectorAll("[data-del-mem]").forEach(b => b.addEventListener("click", async () => {
+      state.memories = state.memories.filter(m => m.id !== b.dataset.delMem);
+      await saveState(); renderMemories(el); showToast("Запись удалена");
+    }));
+
+    document.getElementById("addMemBtn").addEventListener("click", () => {
+      openModal("Новое воспоминание", `
+        <div class="form-group"><label class="form-label">Заголовок *</label><input type="text" id="memTitle" placeholder="Например, Первый зуб"></div>
+        <div class="form-group"><label class="form-label">Дата</label><input type="date" id="memDate" value="${new Date().toISOString().slice(0, 10)}"></div>
+        <div class="form-group"><label class="form-label">Альбом</label><input type="text" id="memAlbum" value="Важные моменты"></div>
+        <div class="form-group"><label class="form-label">Фотография</label><input type="file" id="memPhoto" accept="image/*"></div>
+        <div class="form-group"><label class="form-label">Заметка</label><textarea id="memNote"></textarea></div>
+      `, `<button class="btn btn-secondary" onclick="window.closeModal()">Отмена</button><button class="btn btn-primary" id="saveMemBtn">Сохранить</button>`);
+      document.getElementById("saveMemBtn").addEventListener("click", async () => {
+        const title = document.getElementById("memTitle").value.trim();
+        if (!title) return;
+        const file = document.getElementById("memPhoto").files[0];
+        let photoId = null;
+        if (file) photoId = await savePhotoFile(file);
+        state.memories.push({
+          id: uid("mem"), childId: child.id, title,
+          date: document.getElementById("memDate").value,
+          album: document.getElementById("memAlbum").value.trim(),
+          note: document.getElementById("memNote").value.trim(),
+          photoId
+        });
+        await saveState(); closeModal(); renderMemories(el); showToast("Воспоминание сохранено", "success");
+      });
+    });
+  }
+
+  /* --- ПЛАНИРОВЩИК --- */
+  function renderPlanner(el) {
+    el.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Планировщик</h1>
+          <p class="page-subtitle">Планы на день, напоминания, покупки и важные события.</p>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="toolbar" style="margin-bottom:0;">
+          <input type="text" id="taskTitle" placeholder="Новая задача или напоминание..." style="flex:1;min-width:200px;">
+          <input type="date" id="taskDate" value="${new Date().toISOString().slice(0, 10)}" style="width:auto;">
+          <select id="taskType" style="width:auto;">
+            <option>План</option><option>Напоминание</option><option>Покупки</option><option>Занятие</option><option>Событие</option>
+          </select>
+          <button class="btn btn-primary" id="addTaskBtn">Добавить</button>
+        </div>
+      </div>
+
+      <div class="card">
+        ${state.tasks.length ? state.tasks.map(t => `
+          <div class="list-row">
+            <label class="flex items-center gap-3" style="cursor:pointer;flex:1;">
+              <input type="checkbox" ${t.done ? "checked" : ""} data-task-check="${esc(t.id)}" style="width:18px;height:18px;">
+              <div>
+                <div class="text-sm font-bold" style="${t.done ? "text-decoration:line-through;color:var(--text-muted);" : ""}">${esc(t.title)}</div>
+                <div class="text-xs text-muted">${esc(t.date || "")} • ${esc(t.type)}</div>
+              </div>
+            </label>
+            <button class="btn btn-secondary btn-sm" data-task-del="${esc(t.id)}">✕</button>
+          </div>
+        `).join("") : `<div class="empty-state">Задач пока нет.</div>`}
+      </div>
+    `;
+
+    document.getElementById("addTaskBtn").addEventListener("click", async () => {
+      const title = document.getElementById("taskTitle").value.trim();
+      if (!title) return;
+      state.tasks.unshift({
+        id: uid("task"), title,
+        date: document.getElementById("taskDate").value,
+        type: document.getElementById("taskType").value,
+        done: false
+      });
+      await saveState(); renderPlanner(el); showToast("Задача добавлена", "success");
+    });
+    el.querySelectorAll("[data-task-check]").forEach(cb => cb.addEventListener("change", async () => {
+      const t = state.tasks.find(x => x.id === cb.dataset.taskCheck);
+      if (t) { t.done = cb.checked; await saveState(); renderPlanner(el); }
+    }));
+    el.querySelectorAll("[data-task-del]").forEach(b => b.addEventListener("click", async () => {
+      state.tasks = state.tasks.filter(x => x.id !== b.dataset.taskDel);
+      await saveState(); renderPlanner(el);
+    }));
+  }
+
+  /* --- БИБЛИОТЕКА МАМЫ --- */
+  function renderLibrary(el) {
+    const q = ui.libSearch.trim().toLowerCase();
+    const filtered = DEFAULT_ARTICLES.filter(a => {
+      if (ui.libCat !== "Все" && a.cat !== ui.libCat) return false;
+      if (q && !a.title.toLowerCase().includes(q) && !a.body.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    el.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Библиотека мамы</h1>
+          <p class="page-subtitle">Справочные материалы внутри приложения. Не заменяют консультацию врача.</p>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="toolbar">
+          <div class="search-box"><input type="search" id="libSearch" placeholder="Поиск статей..." value="${esc(ui.libSearch)}"></div>
+        </div>
+        <div class="chips" style="margin-bottom:0;">
+          ${["Все", "Питание", "Безопасность", "Сон", "Развитие ребёнка"].map(c => `<button class="chip ${ui.libCat === c ? "active" : ""}" data-lib-cat="${esc(c)}">${esc(c)}</button>`).join("")}
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        ${filtered.map(a => `
+          <div class="card">
+            <span class="badge mb-2">${esc(a.cat)}</span>
+            <div class="font-bold mb-2">${esc(a.title)}</div>
+            <p class="text-sm text-muted mb-3">${esc(a.summary)}</p>
+            <div class="flex gap-2">
+              <button class="btn btn-secondary btn-sm" data-read-art="${a.id}">Читать</button>
+              <button class="btn btn-secondary btn-sm" data-fav-art="${a.id}">${state.favorites.articles.includes(a.id) ? "❤️" : "🤍"}</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    document.getElementById("libSearch").addEventListener("input", e => { ui.libSearch = e.target.value; renderLibrary(el); });
+    el.querySelectorAll("[data-lib-cat]").forEach(b => b.addEventListener("click", () => { ui.libCat = b.dataset.libCat; renderLibrary(el); }));
+    el.querySelectorAll("[data-fav-art]").forEach(b => b.addEventListener("click", async () => {
+      toggleFav("articles", b.dataset.favArt); await saveState(); renderLibrary(el);
+    }));
+    el.querySelectorAll("[data-read-art]").forEach(b => b.addEventListener("click", () => {
+      const a = DEFAULT_ARTICLES.find(x => x.id === b.dataset.readArt);
+      if (!a) return;
+      openModal(a.title, `<div class="badge mb-3">${esc(a.cat)}</div><div class="text-sm" style="white-space:pre-line;line-height:1.65;">${esc(a.body)}</div>`, `<button class="btn btn-primary" onclick="window.closeModal()">Закрыть</button>`);
+    }));
+  }
+
+  /* --- ИЗБРАННОЕ --- */
+  function toggleFav(group, id) {
+    const arr = state.favorites[group] || [];
+    if (arr.includes(id)) state.favorites[group] = arr.filter(x => x !== id);
+    else state.favorites[group] = [...arr, id];
+  }
+
+  function renderFavorites(el) {
+    const favToys = DEFAULT_TOYS.filter(t => state.favorites.toys.includes(t.id));
+    const favActs = DEFAULT_ACTIVITIES.filter(a => state.favorites.activities.includes(a.id));
+    const favArts = DEFAULT_ARTICLES.filter(a => state.favorites.articles.includes(a.id));
+    const favRecs = state.recipes.filter(r => state.favorites.recipes.includes(r.id));
+
+    el.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Избранное</h1>
+          <p class="page-subtitle">Сохранённые игрушки, занятия, рецепты и статьи.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card"><div class="card-title">🧸 Игрушки (${favToys.length})</div>
+          ${favToys.length ? favToys.map(t => `<div class="list-row"><span class="text-sm font-bold">${t.emoji} ${esc(t.name)}</span></div>`).join("") : `<div class="text-sm text-muted">Пусто</div>`}
+        </div>
+        <div class="card"><div class="card-title">🎨 Занятия (${favActs.length})</div>
+          ${favActs.length ? favActs.map(a => `<div class="list-row"><span class="text-sm font-bold">${esc(a.title)}</span></div>`).join("") : `<div class="text-sm text-muted">Пусто</div>`}
+        </div>
+        <div class="card"><div class="card-title">📚 Статьи (${favArts.length})</div>
+          ${favArts.length ? favArts.map(a => `<div class="list-row"><span class="text-sm font-bold">${esc(a.title)}</span></div>`).join("") : `<div class="text-sm text-muted">Пусто</div>`}
+        </div>
+        <div class="card"><div class="card-title">🥣 Рецепты (${favRecs.length})</div>
+          ${favRecs.length ? favRecs.map(r => `<div class="list-row"><span class="text-sm font-bold">${esc(r.title)}</span></div>`).join("") : `<div class="text-sm text-muted">Пусто</div>`}
+        </div>
+      </div>
+    `;
+  }
+
+  /* --- НАСТРОЙКИ И РЕЗЕРВНОЕ КОПИРОВАНИЕ --- */
+  function renderSettings(el) {
+    const lastBk = state.lastBackupAt ? new Date(state.lastBackupAt).toLocaleString("ru-RU") : "ещё не создавалась";
+
+    el.innerHTML = `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Настройки и данные</h1>
+          <p class="page-subtitle">Резервное копирование, восстановление и локальное хранение.</p>
+        </div>
+      </div>
+
+      <div class="notice notice-warning">
+        <span>🛡️</span>
+        <div>
+          <strong>Ограничения локального хранения (Local-first):</strong><br>
+          Ваши данные сохраняются только в браузере на этом устройстве через IndexedDB. Приложение не отправляет записи на сервер, не использует регистрацию, аналитику и рекламные трекеры. Однако очистка данных браузера, удаление приложения или смена устройства могут привести к потере информации. Регулярно сохраняйте резервную копию в файл JSON.
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-title">💾 Резервное копирование (JSON)</div>
+        <div class="text-sm text-muted mb-3">Последняя резервная копия: <strong>${esc(lastBk)}</strong></div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-primary" id="btnCreateBackup">Создать резервную копию</button>
+          <button class="btn btn-secondary" id="btnDownloadData">Скачать мои данные</button>
+          <button class="btn btn-outline" id="btnRestoreFile">Восстановить из файла</button>
+          <button class="btn btn-secondary" id="btnCheckBackup">Проверить резервную копию</button>
+        </div>
+        <input type="file" id="backupFileInput" accept=".json,application/json" class="hidden">
+        <input type="file" id="checkBackupInput" accept=".json,application/json" class="hidden">
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="color:var(--danger);">⚠️ Опасная зона</div>
+        <p class="text-sm text-muted mb-3">Полная очистка удалит все профили, записи прикорма, воспоминания и фотографии из этого браузера.</p>
+        <button class="btn btn-danger" id="btnWipeAll">Удалить все локальные данные</button>
+      </div>
+    `;
+
+    document.getElementById("btnCreateBackup").addEventListener("click", exportBackup);
+    document.getElementById("btnDownloadData").addEventListener("click", exportBackup);
+    document.getElementById("btnRestoreFile").addEventListener("click", () => document.getElementById("backupFileInput").click());
+    document.getElementById("btnCheckBackup").addEventListener("click", () => document.getElementById("checkBackupInput").click());
+
+    document.getElementById("backupFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) handleBackupImport(file, false);
+      e.target.value = "";
+    });
+    document.getElementById("checkBackupInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) handleBackupImport(file, true);
+      e.target.value = "";
+    });
+
+    document.getElementById("btnWipeAll").addEventListener("click", () => {
+      openModal("Удалить все данные?", `<p class="text-sm">Это действие необратимо. Убедитесь, что вы скачали резервную копию.</p>`,
+        `<button class="btn btn-secondary" onclick="window.closeModal()">Отмена</button>
+         <button class="btn btn-danger" id="confirmWipeBtn">Да, удалить всё</button>`);
+      document.getElementById("confirmWipeBtn").addEventListener("click", async () => {
+        await idbClear("appState");
+        await idbClear("photos");
+        photoUrlCache.clear();
+        state = createDefaultState();
+        await saveState();
+        closeModal();
+        renderNav();
+        renderPage();
+        showToast("Все данные очищены", "success");
+      });
+    });
+  }
+
+  /* =========================================================
+     7. ЭКСПОРТ И ИМПОРТ РЕЗЕРВНЫХ КОПИЙ
+     ========================================================= */
+  async function exportBackup() {
+    try {
+      const allPhotos = await idbGetAll("photos");
+      const exportedPhotos = [];
+      for (const p of allPhotos) {
+        if (p.blob) {
+          const dataUrl = await blobToBase64(p.blob);
+          exportedPhotos.push({ id: p.id, type: p.type, name: p.name, dataUrl });
+        }
+      }
+      state.lastBackupAt = new Date().toISOString();
+      await saveState();
+
+      const payload = {
+        app: "MAMA SPACE",
+        formatVersion: BACKUP_FORMAT_VERSION,
+        exportedAt: state.lastBackupAt,
+        data: state,
+        photos: exportedPhotos
+      };
+
+      const blob = new Blob([JSON.stringify(payload)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `mama-space-backup-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Резервная копия создана и скачана", "success");
+      if (currentRoute === "settings") renderSettings(document.getElementById("appContent"));
+    } catch (err) {
+      console.error(err);
+      showToast("Ошибка при создании резервной копии", "danger");
+    }
+  }
+
+  function validateBackupObject(obj) {
+    if (!obj || typeof obj !== "object") return "Некорректная структура JSON.";
+    if (obj.app !== "MAMA SPACE") return "Файл не является резервной копией MAMA SPACE.";
+    if (typeof obj.formatVersion !== "number" || obj.formatVersion > BACKUP_FORMAT_VERSION) return "Неподдерживаемая версия формата копии.";
+    if (!obj.data || !Array.isArray(obj.data.children)) return "Отсутствуют обязательные данные профилей.";
+    return null;
+  }
+
+  async function handleBackupImport(file, checkOnly) {
+    try {
+      if (file.size > 50 * 1024 * 1024) {
+        showToast("Файл слишком большой (макс. 50 МБ)", "danger");
+        return;
+      }
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const err = validateBackupObject(parsed);
+      if (err) {
+        openModal("Ошибка проверки файла", `<div class="notice notice-danger"><span>✕</span><div>${esc(err)}</div></div>`, `<button class="btn btn-primary" onclick="window.closeModal()">Закрыть</button>`);
+        return;
+      }
+
+      const d = parsed.data;
+      const summary = `
+        <div class="notice notice-success"><span>✓</span><div>Файл проверен и готов к восстановлению.</div></div>
+        <div class="text-sm">
+          <div><strong>Версия формата:</strong> ${parsed.formatVersion}</div>
+          <div><strong>Дата копии:</strong> ${esc(parsed.exportedAt ? new Date(parsed.exportedAt).toLocaleString("ru-RU") : "не указана")}</div>
+          <div><strong>Детей:</strong> ${d.children.length}</div>
+          <div><strong>Воспоминаний:</strong> ${(d.memories || []).length}</div>
+          <div><strong>Рецептов:</strong> ${(d.recipes || []).length}</div>
+          <div><strong>Фотографий:</strong> ${(parsed.photos || []).length}</div>
+        </div>
+      `;
+
+      if (checkOnly) {
+        openModal("Результат проверки копии", summary, `<button class="btn btn-primary" onclick="window.closeModal()">Отлично</button>`);
+        return;
+      }
+
+      openModal("Восстановление данных", summary + `<p class="text-sm text-muted mt-3">Выберите способ восстановления:</p>`, `
+        <button class="btn btn-secondary" onclick="window.closeModal()">Отмена</button>
+        <button class="btn btn-outline" id="btnMergeImport">Объединить без дубликатов</button>
+        <button class="btn btn-danger" id="btnReplaceImport">Полностью заменить</button>
+      `);
+
+      document.getElementById("btnReplaceImport").addEventListener("click", async () => {
+        await restorePhotos(parsed.photos || [], true);
+        state = { ...createDefaultState(), ...d };
+        await saveState();
+        closeModal(); renderNav(); renderPage();
+        showToast("Данные полностью восстановлены", "success");
+      });
+
+      document.getElementById("btnMergeImport").addEventListener("click", async () => {
+        await restorePhotos(parsed.photos || [], false);
+        const childIds = new Set(state.children.map(c => c.id));
+        for (const c of d.children || []) { if (!childIds.has(c.id)) state.children.push(c); }
+        const cfIds = new Set(state.customFoods.map(x => x.id));
+        for (const x of d.customFoods || []) { if (!cfIds.has(x.id)) state.customFoods.push(x); }
+        const memIds = new Set(state.memories.map(x => x.id));
+        for (const x of d.memories || []) { if (!memIds.has(x.id)) state.memories.push(x); }
+        const recIds = new Set(state.recipes.map(x => x.id));
+        for (const x of d.recipes || []) { if (!recIds.has(x.id)) state.recipes.push(x); }
+        const taskIds = new Set(state.tasks.map(x => x.id));
+        for (const x of d.tasks || []) { if (!taskIds.has(x.id)) state.tasks.push(x); }
+        state.feeding = { ...(d.feeding || {}), ...state.feeding };
+        state.skills = { ...(d.skills || {}), ...state.skills };
+        await saveState();
+        closeModal(); renderNav(); renderPage();
+        showToast("Данные успешно объединены", "success");
+      });
+    } catch (e) {
+      showToast("Не удалось прочитать JSON-файл", "danger");
+    }
+  }
+
+  async function restorePhotos(photos, clearFirst) {
+    if (clearFirst) { await idbClear("photos"); photoUrlCache.clear(); }
+    for (const p of photos) {
+      if (p && p.id && p.dataUrl) {
+        const blob = base64ToBlob(p.dataUrl, p.type);
+        if (blob) await idbPut("photos", { id: p.id, blob, type: p.type, name: p.name });
+      }
+    }
+  }
+
+  /* =========================================================
+     8. ИНИЦИАЛИЗАЦИЯ
+     ========================================================= */
+  window.closeModal = closeModal;
+
+  async function init() {
+    try {
+      await openDB();
+      const saved = await idbGet("appState", "main");
+      if (saved && saved.data) {
+        state = { ...createDefaultState(), ...saved.data };
+      } else {
+        await saveState();
+      }
+    } catch (err) {
+      console.error("IndexedDB init error:", err);
+      showToast("Не удалось открыть локальное хранилище IndexedDB", "danger");
+    }
+
+    // Глобальные слушатели
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+
+    const onChildSwitch = async (e) => {
+      state.activeChildId = e.target.value;
+      await saveState();
+      renderNav();
+      renderPage();
+    };
+    document.getElementById("desktopChildSelect").addEventListener("change", onChildSwitch);
+    document.getElementById("mobileChildSelect").addEventListener("change", onChildSwitch);
+
+    updateBackupBadge();
+    renderNav();
+    renderPage();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+</script>
+</body>
+</html>
